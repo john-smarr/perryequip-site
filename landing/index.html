@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18529593968"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'AW-18529593968');
+gtag('config', 'G-DGVY5FCB2R');
+</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perry Brothers Equipment | SANY Heavy Equipment Dealer</title>
+<meta name="description" content="Over 500 machines sold. Award-winning service, low cost of ownership, and readily available parts. Perry Brothers Equipment — your trusted SANY dealer.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+  /* ═══════════ MOBILE-FIRST BASE (< 768px) ═══════════ */
+
+  /* ── Hero ── */
+  .lp-hero {
+    position:relative; min-height:auto; overflow:hidden; display:flex; align-items:center;
+    background:#0d0d0d url('/images/deals-hero.jpg') center/cover no-repeat;
+  }
+  .lp-hero-overlay { position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,.85) 100%); }
+  .lp-hero-inner { position:relative; z-index:2; max-width:1280px; margin:0 auto; padding:72px 20px 56px; width:100%; }
+  .lp-hero-rating { display:flex; align-items:center; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+  .lp-hero-stars { color:#f4c400; font-size:18px; letter-spacing:2px; }
+  .lp-hero-rating-text { font-size:12px; color:rgba(255,255,255,.6); font-weight:600; }
+  .lp-hero-inner h1 {
+    font-family:var(--font-display); font-size:32px; font-weight:900;
+    line-height:1.05; color:#fff; margin:0 0 18px;
+  }
+  .lp-hero-tagline { font-size:15px; color:rgba(255,255,255,.75); margin:0 0 28px; line-height:1.7; }
+  .lp-hero-actions { display:flex; flex-direction:column; gap:12px; margin-bottom:20px; }
+  .lp-btn-call {
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:16px 24px; border-radius:8px;
+    background:var(--red); color:#fff; font-size:16px; font-weight:800; text-decoration:none;
+    transition:transform .15s, background .15s; border:none; cursor:pointer; font-family:inherit; width:100%;
+  }
+  .lp-btn-call:hover { transform:translateY(-2px); background:#c00; }
+  .lp-btn-call svg { flex-shrink:0; }
+  .lp-btn-demo {
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:16px 24px; border-radius:8px;
+    background:#fff; color:#111; font-size:16px; font-weight:800; text-decoration:none;
+    transition:transform .15s; border:none; cursor:pointer; font-family:inherit; width:100%;
+  }
+  .lp-btn-demo:hover { transform:translateY(-2px); }
+  .lp-hero-checks { display:flex; flex-direction:column; gap:10px; }
+  .lp-hero-checks span { display:flex; align-items:center; gap:6px; font-size:13px; color:rgba(255,255,255,.6); font-weight:600; }
+  .lp-hero-checks svg { color:#f4c400; flex-shrink:0; }
+
+  /* ── Stats Strip ── */
+  .lp-stats { padding:0; background:#111; }
+  .lp-stats-inner { max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; }
+  .lp-stat {
+    flex:0 0 50%; text-align:center; padding:24px 12px;
+    border-right:1px solid rgba(255,255,255,.08); border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .lp-stat:nth-child(2n) { border-right:none; }
+  .lp-stat:nth-last-child(-n+2) { border-bottom:none; }
+  .lp-stat-num {
+    font-family:var(--font-display); font-size:28px; font-weight:900;
+    color:#f4c400; line-height:1; margin-bottom:4px;
+  }
+  .lp-stat-label { font-size:11px; color:rgba(255,255,255,.5); line-height:1.4; text-transform:uppercase; letter-spacing:.04em; font-weight:600; }
+
+  /* ── Bullets Section ── */
+  .lp-bullets { background:#fff; padding:48px 16px; }
+  .lp-bullets-inner { max-width:1100px; margin:0 auto; }
+  .lp-bullets-head { text-align:center; margin-bottom:32px; }
+  .lp-bullets-title {
+    font-family:var(--font-display); font-size:28px; font-weight:900;
+    margin:0 0 8px; color:#111;
+  }
+  .lp-bullets-sub { font-size:15px; color:#666; margin:0; }
+  .lp-bullet-grid { display:grid; grid-template-columns:1fr; gap:16px; }
+  .lp-bullet {
+    display:flex; gap:16px; align-items:flex-start; padding:20px; background:#f9f9f9;
+    border-radius:14px; transition:box-shadow .2s;
+  }
+  .lp-bullet:hover { box-shadow:0 4px 20px rgba(0,0,0,.06); }
+  .lp-bullet-icon {
+    width:44px; height:44px; flex-shrink:0; border-radius:12px; background:var(--red);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .lp-bullet h3 { font-family:var(--font-display); font-size:17px; font-weight:900; margin:0 0 4px; color:#111; }
+  .lp-bullet p { font-size:14px; color:#666; margin:0; line-height:1.6; }
+
+  /* ── Reviews ── */
+  .lp-reviews { background:#f7f7f7; padding:48px 16px; }
+  .lp-reviews-inner { max-width:1200px; margin:0 auto; }
+  .lp-reviews-head { text-align:center; margin-bottom:28px; }
+  .lp-reviews-title {
+    font-family:var(--font-display); font-size:28px; font-weight:900;
+    margin:0 0 8px; color:#111;
+  }
+  .lp-reviews-sub { font-size:15px; color:#666; margin:0; }
+  .lp-review-grid { display:grid; grid-template-columns:1fr; gap:20px; }
+  .lp-review-card {
+    background:#fff; border-radius:14px; overflow:hidden;
+    box-shadow:0 2px 12px rgba(0,0,0,.05); display:flex; flex-direction:column;
+    transition:box-shadow .2s, transform .2s;
+  }
+  .lp-review-card:hover { box-shadow:0 6px 24px rgba(0,0,0,.1); transform:translateY(-2px); }
+  .lp-review-img { width:100%; height:180px; object-fit:cover; display:block; background:#e8e8e8; }
+  .lp-review-body { padding:20px; flex:1; display:flex; flex-direction:column; }
+  .lp-review-stars { color:#f4c400; font-size:16px; margin-bottom:10px; letter-spacing:2px; }
+  .lp-review-text { font-size:14px; color:#333; line-height:1.75; flex:1; margin-bottom:14px; }
+  .lp-review-text mark { background:rgba(217,31,17,.08); color:#d91f11; font-weight:600; padding:2px 5px; border-radius:3px; }
+  .lp-review-author { font-size:12px; color:#999; border-top:1px solid #f0f0f0; padding-top:12px; }
+  .lp-review-author strong { color:#111; font-weight:700; }
+
+  /* ── Trust Logos ── */
+  .lp-trust { background:#fff; padding:40px 16px; }
+  .lp-trust-inner { max-width:1200px; margin:0 auto; text-align:center; }
+  .lp-trust-title { font-size:12px; font-weight:700; color:#bbb; text-transform:uppercase; letter-spacing:.12em; margin:0 0 24px; }
+  .lp-trust-logos { display:flex; justify-content:center; align-items:center; gap:24px; flex-wrap:wrap; }
+  .lp-trust-logo {
+    height:50px; width:calc(33.33% - 16px); display:flex; align-items:center; justify-content:center;
+  }
+  .lp-trust-logo img { max-height:100%; max-width:110px; object-fit:contain; }
+
+  /* ── Bottom CTA ── */
+  .lp-cta { background:#111; padding:48px 20px; text-align:center; }
+  .lp-cta h2 {
+    font-family:var(--font-display); font-size:28px; font-weight:900;
+    color:#fff; margin:0 0 12px;
+  }
+  .lp-cta p { font-size:16px; color:rgba(255,255,255,.55); margin:0 0 28px; }
+  .lp-cta-actions { display:flex; flex-direction:column; gap:12px; max-width:400px; margin:0 auto; }
+  .lp-cta-actions .lp-btn-call, .lp-cta-actions .lp-btn-demo { width:100%; }
+
+  /* ── Bottom Trust Strip ── */
+  .lp-strip { background:#0a0a0a; padding:16px 16px; border-top:1px solid rgba(255,255,255,.06); }
+  .lp-strip-inner {
+    max-width:1200px; margin:0 auto; display:flex; justify-content:center; align-items:center;
+    gap:16px; flex-wrap:wrap;
+  }
+  .lp-strip-item { display:flex; align-items:center; gap:6px; font-size:11px; color:rgba(255,255,255,.45); font-weight:600; }
+  .lp-strip-item svg { flex-shrink:0; color:#f4c400; }
+
+  /* ── Demo Modal ── */
+  .demo-overlay { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,.6); z-index:10000; justify-content:center; align-items:flex-end; }
+  .demo-overlay.open { display:flex; }
+  .demo-panel { width:100%; max-height:95vh; background:#fff; overflow-y:auto; border-radius:16px 16px 0 0; position:relative; animation:demo-pop .2s ease; box-shadow:0 20px 60px rgba(0,0,0,.3); }
+  @keyframes demo-pop { from { transform:scale(.95); opacity:0; } to { transform:scale(1); opacity:1; } }
+  .demo-panel-top { background:var(--black); padding:24px 20px 20px; border-radius:16px 16px 0 0; position:relative; }
+  .demo-panel-top h2 { font-family:var(--font-display); font-size:22px; font-weight:900; color:#fff; margin:0 0 4px; }
+  .demo-panel-top span { font-size:13px; color:rgba(255,255,255,.55); }
+  .demo-panel-close { position:absolute; top:16px; right:16px; background:none; border:none; font-size:24px; cursor:pointer; color:rgba(255,255,255,.5); line-height:1; z-index:2; }
+  .demo-panel-close:hover { color:#fff; }
+  .demo-panel-body { padding:20px 16px 28px; }
+  .demo-row { display:flex; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+  .demo-row input { flex:1; min-width:0; padding:12px 14px; border:1px solid #e0e0e0; border-radius:6px; font-size:16px; font-family:inherit; background:#fafafa; transition:border .15s; }
+  .demo-row input:focus { border-color:var(--red); outline:none; background:#fff; }
+  .demo-row input::placeholder { color:#aaa; }
+  .demo-pref { display:flex; gap:12px; margin:4px 0 8px; }
+  .demo-pref label { display:flex; align-items:center; gap:6px; cursor:pointer; padding:10px 20px; border:1px solid #e0e0e0; border-radius:20px; font-size:14px; font-weight:600; transition:all .15s; }
+  .demo-pref label:hover { border-color:#999; }
+  .demo-pref label:has(input:checked) { border-color:var(--red); background:var(--red); color:#fff; }
+  .demo-pref input[type="radio"] { display:none; }
+  .demo-actions { display:flex; gap:10px; margin-top:24px; }
+  .demo-actions .btn-back { flex:0 0 auto; padding:14px 20px; background:#fff; border:1px solid #ddd; border-radius:8px; font-size:14px; cursor:pointer; font-weight:600; }
+  .demo-actions .btn-back:hover { border-color:#333; }
+  .demo-actions .btn-submit { flex:1; padding:14px 20px; background:var(--red); color:#fff; border:none; border-radius:8px; font-size:16px; cursor:pointer; font-weight:700; }
+  .demo-actions .btn-submit:hover { background:#c00; }
+  .demo-success { text-align:center; padding:40px 20px; }
+  .demo-success h2 { color:#28a745; font-family:var(--font-display); }
+
+  /* ═══════════ TABLET (768px+) ═══════════ */
+  @media(min-width:768px) {
+    .lp-hero-overlay { background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 50%,rgba(0,0,0,.15) 100%); }
+    .lp-hero-inner { padding:100px 24px 80px; }
+    .lp-hero-inner h1 { font-size:48px; }
+    .lp-hero-tagline { font-size:17px; max-width:560px; }
+    .lp-hero-actions { flex-direction:row; }
+    .lp-btn-call, .lp-btn-demo { width:auto; padding:16px 32px; }
+    .lp-hero-checks { flex-direction:row; gap:24px; }
+
+    .lp-stat { flex:0 0 33.33%; padding:32px 16px; }
+    .lp-stat:nth-child(2n) { border-right:1px solid rgba(255,255,255,.08); }
+    .lp-stat:nth-child(3n) { border-right:none; }
+    .lp-stat:nth-last-child(-n+3) { border-bottom:none; }
+    .lp-stat:nth-last-child(-n+2) { border-bottom:1px solid rgba(255,255,255,.08); }
+    .lp-stat-num { font-size:36px; }
+
+    .lp-bullets { padding:72px 24px; }
+    .lp-bullets-head { margin-bottom:48px; }
+    .lp-bullets-title { font-size:36px; }
+    .lp-bullet-grid { grid-template-columns:repeat(2,1fr); gap:24px; }
+    .lp-bullet { padding:28px; gap:18px; }
+    .lp-bullet-icon { width:48px; height:48px; }
+    .lp-bullet h3 { font-size:19px; }
+
+    .lp-reviews { padding:72px 24px; }
+    .lp-reviews-head { margin-bottom:40px; }
+    .lp-reviews-title { font-size:36px; }
+    .lp-review-grid { grid-template-columns:repeat(2,1fr); gap:24px; }
+    .lp-review-img { height:200px; }
+    .lp-review-body { padding:24px; }
+    .lp-review-text { font-size:15px; }
+
+    .lp-trust { padding:48px 24px; }
+    .lp-trust-logos { gap:28px; }
+    .lp-trust-logo { width:calc(20% - 24px); height:55px; }
+    .lp-trust-logo img { max-width:130px; }
+
+    .lp-cta { padding:64px 24px; }
+    .lp-cta h2 { font-size:36px; }
+    .lp-cta-actions { flex-direction:row; justify-content:center; max-width:none; }
+    .lp-cta-actions .lp-btn-call, .lp-cta-actions .lp-btn-demo { width:auto; }
+
+    .lp-strip-inner { gap:28px; }
+    .lp-strip-item { font-size:12px; }
+
+    .demo-overlay { align-items:center; }
+    .demo-panel { width:540px; max-width:95vw; max-height:90vh; border-radius:16px; }
+    .demo-panel-top { padding:28px 28px 24px; border-radius:16px 16px 0 0; }
+    .demo-panel-top h2 { font-size:24px; }
+    .demo-panel-body { padding:24px 28px 32px; }
+    .demo-row { flex-wrap:nowrap; }
+    .demo-row input { font-size:14px; padding:11px 14px; }
+  }
+
+  /* ═══════════ DESKTOP (1024px+) ═══════════ */
+  @media(min-width:1024px) {
+    .lp-hero { min-height:620px; }
+    .lp-hero-inner h1 { font-size:64px; max-width:680px; }
+    .lp-hero-tagline { font-size:18px; }
+
+    .lp-stats-inner { flex-wrap:nowrap; }
+    .lp-stat { flex:1; border-bottom:none !important; padding:36px 16px; }
+    .lp-stat:nth-child(2n) { border-right:1px solid rgba(255,255,255,.08); }
+    .lp-stat:nth-child(3n) { border-right:1px solid rgba(255,255,255,.08); }
+    .lp-stat:last-child { border-right:none; }
+    .lp-stat-num { font-size:44px; }
+    .lp-stat-label { font-size:12px; }
+
+    .lp-bullets { padding:80px 24px; }
+    .lp-bullets-head { margin-bottom:56px; }
+    .lp-bullets-title { font-size:44px; }
+    .lp-bullet-grid { gap:32px; }
+    .lp-bullet { padding:32px; gap:20px; }
+    .lp-bullet-icon { width:52px; height:52px; border-radius:14px; }
+    .lp-bullet h3 { font-size:20px; }
+    .lp-bullet p { font-size:15px; }
+
+    .lp-reviews { padding:80px 24px; }
+    .lp-reviews-head { margin-bottom:48px; }
+    .lp-reviews-title { font-size:44px; }
+    .lp-review-grid { grid-template-columns:repeat(3,1fr); gap:28px; }
+
+    .lp-trust { padding:56px 24px; }
+    .lp-trust-logos { gap:36px; }
+    .lp-trust-logo { width:calc(20% - 30px); height:60px; }
+    .lp-trust-logo img { max-width:140px; }
+
+    .lp-cta { padding:80px 24px; }
+    .lp-cta h2 { font-size:48px; }
+    .lp-cta p { font-size:18px; }
+
+    .lp-strip-inner { gap:32px; }
+    .lp-strip-item { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="https://www.facebook.com/dozers.com1/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>Facebook</a>
+  <a href="tel:+12299240035"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>(229) 924-0035</a>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="/"><img src="/images/perry-logo.png" alt="Perry Brothers Equipment Company" width="327" height="98"></a>
+    <ul class="nav-links">
+      <li><a href="/sales/">Sales</a><div class="dropdown"><a href="/sales/small-excavators/">Small Excavators</a><a href="/sales/medium-excavators/">Medium Excavators</a><a href="/sales/large-excavators/">Large Excavators</a><a href="/sales/motor-graders/">Motor Graders</a><a href="/sales/wheel-loaders/">Wheel Loaders</a><a href="/sales/machine-rollers/">Machine Rollers</a><a href="/sales/telehandlers/">Telehandlers</a><a href="/sales/backhoes/">Backhoes</a><a href="/sales/skid-steers/">Skid Steers</a></div></li>
+      <li><a href="/deals/" class="nav-deals">Deals</a></li>
+      <li><a href="/rentals/">Rentals</a></li>
+      <li><a href="/service/">Service</a></li>
+      <li><a href="/locations/">Locations</a></li>
+      <li><a href="/media/">Media</a></li>
+      <li><a href="/contact/" class="nav-cta">Get a Quote</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Open menu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-section">Sales</div>
+    <a href="/sales/small-excavators/">Small Excavators</a><a href="/sales/medium-excavators/">Medium Excavators</a><a href="/sales/large-excavators/">Large Excavators</a><a href="/sales/motor-graders/">Motor Graders</a><a href="/sales/wheel-loaders/">Wheel Loaders</a><a href="/sales/machine-rollers/">Machine Rollers</a><a href="/sales/telehandlers/">Telehandlers</a><a href="/sales/backhoes/">Backhoes</a><a href="/sales/skid-steers/">Skid Steers</a>
+    <div class="mobile-section">Pages</div>
+    <a href="/deals/" class="nav-deals">Deals</a><a href="/rentals/">Rentals</a><a href="/service/">Service</a><a href="/locations/">Locations</a><a href="/media/">Media</a><a href="/contact/">Get a Quote</a>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="lp-hero">
+  <div class="lp-hero-overlay"></div>
+  <div class="lp-hero-inner">
+    <div class="lp-hero-rating">
+      <span class="lp-hero-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <span class="lp-hero-rating-text">Rated 4.8/5 &bull; 500+ Machines Sold</span>
+    </div>
+    <h1>Tired of Losing Money Because Your Machine is Down?</h1>
+    <p class="lp-hero-tagline">Expensive repairs. Hard-to-find parts. Weeks of downtime. If that sounds familiar, it's time for equipment that actually works — backed by a service team that shows up.</p>
+    <div class="lp-hero-actions">
+      <a href="tel:+12299240035" class="lp-btn-call">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Call Now
+      </a>
+      <button class="lp-btn-demo" onclick="openDemo()">Schedule FREE DEMO</button>
+    </div>
+    <div class="lp-hero-checks">
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Award-winning service</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> 24hr avg response</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> 5yr warranty</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ STATS STRIP ═══════════ -->
+<section class="lp-stats">
+  <div class="lp-stats-inner">
+    <div class="lp-stat"><div class="lp-stat-num">500+</div><div class="lp-stat-label">Machines Sold</div></div>
+    <div class="lp-stat"><div class="lp-stat-num">30,000+</div><div class="lp-stat-label">Parts in Stock</div></div>
+    <div class="lp-stat"><div class="lp-stat-num">4.8 &#9733;</div><div class="lp-stat-label">Google Rating</div></div>
+    <div class="lp-stat"><div class="lp-stat-num">24hr</div><div class="lp-stat-label">Avg Response Time</div></div>
+    <div class="lp-stat"><div class="lp-stat-num">$675</div><div class="lp-stat-label">Monthly Savings</div></div>
+    <div class="lp-stat"><div class="lp-stat-num">#3</div><div class="lp-stat-label">Largest in the World</div></div>
+  </div>
+</section>
+
+<!-- ═══════════ BULLET POINTS ═══════════ -->
+<section class="lp-bullets">
+  <div class="lp-bullets-inner">
+    <div class="lp-bullets-head">
+      <h2 class="lp-bullets-title">Why Perry Brothers Equipment?</h2>
+      <p class="lp-bullets-sub">The difference is in the support.</p>
+    </div>
+    <div class="lp-bullet-grid">
+      <div class="lp-bullet">
+        <div class="lp-bullet-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 15l-2 5l9-11h-5l2-5L7 15z"/></svg></div>
+        <div>
+          <h3>Award-Winning Service Department</h3>
+          <p>Our team is recognized for going above and beyond to keep your equipment running and your business moving.</p>
+        </div>
+      </div>
+      <div class="lp-bullet">
+        <div class="lp-bullet-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+        <div>
+          <h3>Low Cost of Ownership</h3>
+          <p>Less upfront cost and lower long-term expenses mean more money stays in your pocket, not in your machine.</p>
+        </div>
+      </div>
+      <div class="lp-bullet">
+        <div class="lp-bullet-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></div>
+        <div>
+          <h3>24-Hour Average Response Time</h3>
+          <p>When something goes wrong, our technicians are on-site fast — averaging just 24 hours from call to arrival.</p>
+        </div>
+      </div>
+      <div class="lp-bullet">
+        <div class="lp-bullet-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27,6.96 12,12.01 20.73,6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+        <div>
+          <h3>Readily Available Parts Inventory</h3>
+          <p>Over 30,000 parts in stock and SANY HQ just 2 hours away means same-day or next-day parts delivery.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ REVIEWS ═══════════ -->
+<section class="lp-reviews">
+  <div class="lp-reviews-inner">
+    <div class="lp-reviews-head">
+      <h2 class="lp-reviews-title">Join 500+ Customers Who Made the Switch</h2>
+      <p class="lp-reviews-sub">Real reviews from real customers across Georgia and Alabama.</p>
+    </div>
+    <div class="lp-review-grid">
+
+      <div class="lp-review-card">
+        <img class="lp-review-img" src="/images/gallery/sy35-open/01.jpg" alt="SANY equipment on jobsite" loading="lazy">
+        <div class="lp-review-body">
+          <div class="lp-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="lp-review-text">"I bought a SANY loader from Perry Brothers in December of 2023. We liked <mark>the customer service</mark> so much that when our other wheel loader messed up, we bought another SANY from them. <mark>They have the best customer service I have ever seen.</mark>"</p>
+          <div class="lp-review-author"><strong>Clay Watson</strong> &mdash; Arabi Gin Company, Arabi, GA</div>
+        </div>
+      </div>
+
+      <div class="lp-review-card">
+        <img class="lp-review-img" src="/images/gallery/sy60/01.jpg" alt="SANY excavator" loading="lazy">
+        <div class="lp-review-body">
+          <div class="lp-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="lp-review-text">"The SANY SY75 has been an excellent addition to my fleet. It's powerful, reliable, and incredibly comfortable to operate. <mark>Anytime I have a question, the Perry Brothers Equipment service department is there before I hang up the phone.</mark>"</p>
+          <div class="lp-review-author"><strong>Kyle McClary</strong> &mdash; Southern Environmental Landscaping, Smiths Station, AL</div>
+        </div>
+      </div>
+
+      <div class="lp-review-card">
+        <img class="lp-review-img" src="/images/gallery/sy80/01.jpg" alt="SANY SY80 excavator" loading="lazy">
+        <div class="lp-review-body">
+          <div class="lp-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="lp-review-text">"What really sets Perry Brothers Equipment apart is <mark>their after-sales support. The team has been consistently reliable, ensuring my equipment stays in peak condition.</mark> If you're looking for quality machinery, Perry Brothers Equipment is the way to go!"</p>
+          <div class="lp-review-author"><strong>Jason Brown</strong> &mdash; Brown's Septic, Americus, GA</div>
+        </div>
+      </div>
+
+      <div class="lp-review-card">
+        <img class="lp-review-img" src="/images/gallery/sy35-cab/01.jpg" alt="SANY SY35 cab excavator" loading="lazy">
+        <div class="lp-review-body">
+          <div class="lp-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="lp-review-text">"Had a great buying experience with John as my sales rep. I'm so glad I bought a real machine and not a marketplace machine. <mark>SANY has an incredible warranty and they will come to your home to service your machine.</mark> Delivered two days after paperwork — as easy as ordering a pizza."</p>
+          <div class="lp-review-author"><strong>Chris Boland</strong> &mdash; SANY equipment owner</div>
+        </div>
+      </div>
+
+      <div class="lp-review-card">
+        <img class="lp-review-img" src="/images/gallery/sy50-cab/01.jpg" alt="SANY SY50 cab excavator" loading="lazy">
+        <div class="lp-review-body">
+          <div class="lp-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="lp-review-text">"Great experience with Matthew Shoemaker and his team in the parts department. We needed a ton of parts for a fire repair, and <mark>he provided great communication and helpful assistance throughout the entire project.</mark> 100% accurate order — 10 out of 10."</p>
+          <div class="lp-review-author"><strong>Justin Hoover</strong> &mdash; Parts department customer</div>
+        </div>
+      </div>
+
+      <div class="lp-review-card">
+        <img class="lp-review-img" src="/images/gallery/sy215c/01.jpg" alt="SANY SY215 excavator" loading="lazy">
+        <div class="lp-review-body">
+          <div class="lp-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="lp-review-text">"Perry Brothers Equipment made the whole process easy from start to finish. Great communication, fair pricing, and the machine was exactly what they described. Highly recommend them for anyone in the market for heavy equipment."</p>
+          <div class="lp-review-author"><strong>Amanda Reeves</strong> &mdash; Equipment buyer</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TRUST LOGOS ═══════════ -->
+<section class="lp-trust">
+  <div class="lp-trust-inner">
+    <p class="lp-trust-title">Trusted By Businesses Across the Southeast</p>
+    <div class="lp-trust-logos">
+      <div class="lp-trust-logo"><img src="/images/trust-jdh-equipment.jpg" alt="JDH Equipment Rental &amp; Services" loading="lazy"></div>
+      <div class="lp-trust-logo"><img src="/images/trust-bill-patterson.png" alt="Bill Patterson Construction" loading="lazy"></div>
+      <div class="lp-trust-logo"><img src="/images/trust-browns-septic.png" alt="Brown's Septic Tank Pumping" loading="lazy"></div>
+      <div class="lp-trust-logo"><img src="/images/trust-arabi-gin.png" alt="Arabi Gin Co." loading="lazy"></div>
+      <div class="lp-trust-logo"><img src="/images/trust-griffin-grading.png" alt="Griffin Grading &amp; Concrete" loading="lazy"></div>
+      <div class="lp-trust-logo"><img src="/images/trust-lra-constructors.png" alt="LRA Constructors" loading="lazy"></div>
+      <div class="lp-trust-logo"><img src="/images/trust-lee-redimix.png" alt="LEE RediMix Leesburg" loading="lazy"></div>
+      <div class="lp-trust-logo"><img src="/images/trust-southern-oaks.png" alt="Southern Oaks Nursery" loading="lazy"></div>
+      <div class="lp-trust-logo"><img src="/images/trust-ponder-concrete.png" alt="Ponder Concrete Construction" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ BOTTOM CTA ═══════════ -->
+<section class="lp-cta">
+  <h2>Ready to Make the Switch?</h2>
+  <p>See for yourself why over 500 customers trust Perry Brothers Equipment.</p>
+  <div class="lp-cta-actions">
+    <a href="tel:+12299240035" class="lp-btn-call">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      Call Now
+    </a>
+    <button class="lp-btn-demo" onclick="openDemo()">Schedule FREE DEMO</button>
+  </div>
+</section>
+
+<!-- ═══════════ BOTTOM TRUST STRIP ═══════════ -->
+<div class="lp-strip">
+  <div class="lp-strip-inner">
+    <span class="lp-strip-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 30,000+ Parts in Stock</span>
+    <span class="lp-strip-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 24hr Avg Response</span>
+    <span class="lp-strip-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> #3 Equipment Co. Worldwide</span>
+    <span class="lp-strip-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 5yr / 5,000hr Warranty</span>
+    <span class="lp-strip-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Free Demos</span>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand"><img src="/images/perry-logo.png" alt="Perry Brothers Equipment Company" width="327" height="98"><p>South Georgia's trusted SANY heavy equipment dealer. Sales, rentals, service, and parts for contractors, farms, and crews across the Southeast.</p></div>
+      <div class="footer-col"><h4>Equipment</h4><a href="/sales/small-excavators/">Small Excavators</a><a href="/sales/medium-excavators/">Medium Excavators</a><a href="/sales/large-excavators/">Large Excavators</a><a href="/sales/motor-graders/">Motor Graders</a><a href="/sales/wheel-loaders/">Wheel Loaders</a><a href="/sales/machine-rollers/">Machine Rollers</a><a href="/sales/telehandlers/">Telehandlers</a><a href="/sales/backhoes/">Backhoes</a><a href="/sales/skid-steers/">Skid Steers</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="/about/">About</a><a href="/rentals/">Rentals</a><a href="/service/">Service</a><a href="/locations/">Locations</a><a href="/media/">Media</a><a href="/contact/">Contact</a></div>
+      <div class="footer-col"><h4>Contact</h4><a href="tel:+12299240035">(229) 924-0035</a><a href="tel:+12516517269">(251) 651-7269</a><a href="mailto:contact@perryequip.com">contact@perryequip.com</a><a href="/locations/">Americus, GA &amp; Loxley, AL</a></div>
+    </div>
+    <div class="footer-bottom"><span>&copy; 2026 Perry Brothers Equipment Company. All rights reserved.</span><span>South Georgia SANY Dealer</span></div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){const nav=document.getElementById('mobileNav');nav.classList.toggle('open')}
+
+/* ── Demo Request Panel ── */
+function openDemo() {
+  var overlay = document.getElementById('demo-overlay');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'demo-overlay';
+    overlay.className = 'demo-overlay';
+    overlay.innerHTML =
+      '<div class="demo-panel">' +
+        '<div class="demo-panel-top" id="demo-machine">' +
+          '<button class="demo-panel-close" onclick="closeDemo()">&times;</button>' +
+          '<h2>Schedule a FREE Demo</h2>' +
+          '<span>See our equipment on your jobsite</span>' +
+        '</div>' +
+        '<div class="demo-panel-body">' +
+          '<input type="text" id="demo-website" name="website" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;">' +
+          '<div class="demo-row"><input type="text" id="demo-fname" placeholder="First Name *"><input type="text" id="demo-lname" placeholder="Last Name *"></div>' +
+          '<div class="demo-row"><input type="tel" id="demo-phone" placeholder="Phone *"><input type="text" id="demo-zip" placeholder="Zip Code *" style="max-width:120px"></div>' +
+          '<p style="font-size:13px;font-weight:600;margin:14px 0 6px;color:#555;">Preferred Communication</p>' +
+          '<div class="demo-pref"><label><input type="radio" name="demo-pref" value="Text" checked><span>Text</span></label><label><input type="radio" name="demo-pref" value="Call"><span>Call</span></label></div>' +
+          '<p style="font-size:13px;font-weight:600;margin:14px 0 6px;color:#555;">Preferred Demo Date</p>' +
+          '<div class="demo-row"><input type="date" id="demo-date"></div>' +
+          '<p id="demo-error" style="color:var(--red);font-size:13px;margin:8px 0;display:none;"></p>' +
+          '<div id="demo-form-area" class="demo-actions"><button class="btn-back" onclick="closeDemo()">Cancel</button><button class="btn-submit" onclick="submitDemo()">Schedule My FREE Demo</button></div>' +
+          '<div id="demo-success" class="demo-success" style="display:none;"><h2>Demo Requested!</h2><p style="margin:12px 0;color:#555;">A team member will reach out within 1 business day to confirm your demo — usually within a few hours.</p><p><a href="tel:+12299240035" style="color:var(--red);font-weight:600;">(229) 924-0035</a></p><button class="btn-back" style="margin-top:20px;" onclick="closeDemo()">Close</button></div>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    overlay.addEventListener('click', function(e) { if (e.target === overlay) closeDemo(); });
+  }
+  document.getElementById('demo-form-area').style.display = 'flex';
+  document.getElementById('demo-success').style.display = 'none';
+  document.getElementById('demo-error').style.display = 'none';
+  overlay.dataset.openedAt = Date.now();
+  overlay.dataset.machine = 'Landing Page Inquiry';
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDemo() {
+  var overlay = document.getElementById('demo-overlay');
+  if (overlay) overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function submitDemo() {
+  var fname = document.getElementById('demo-fname').value.trim();
+  var lname = document.getElementById('demo-lname').value.trim();
+  var phone = document.getElementById('demo-phone').value.trim();
+  var zip = document.getElementById('demo-zip').value.trim();
+  var err = document.getElementById('demo-error');
+
+  if (!fname || !lname || !phone || !zip) {
+    err.textContent = 'Please fill out all required fields.';
+    err.style.display = 'block';
+    return;
+  }
+  if (document.getElementById('demo-website').value) { return; }
+  var overlay = document.getElementById('demo-overlay');
+  var elapsed = Date.now() - (parseInt(overlay.dataset.openedAt) || 0);
+  if (elapsed < 3000) { return; }
+  err.style.display = 'none';
+
+  var prefEl = document.querySelector('input[name="demo-pref"]:checked');
+  var data = {
+    first_name: fname,
+    last_name: lname,
+    phone: phone,
+    zip: zip,
+    contact_pref: prefEl ? prefEl.value : 'Text',
+    machine: overlay.dataset.machine || 'Landing Page Inquiry',
+    preferred_date: document.getElementById('demo-date').value || '',
+    _hp: document.getElementById('demo-website').value,
+    _ts: elapsed
+  };
+
+  fetch('https://raspy-cell-4751.lance-74b.workers.dev/api/demo', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  }).then(function(res) {
+    return res.json();
+  }).then(function(result) {
+    if (result.ok) {
+      document.getElementById('demo-form-area').style.display = 'none';
+      document.getElementById('demo-success').style.display = 'block';
+    } else {
+      document.getElementById('demo-error').textContent = 'Something went wrong. Please call us at (229) 924-0035.';
+      document.getElementById('demo-error').style.display = 'block';
+    }
+  }).catch(function() {
+    document.getElementById('demo-error').textContent = 'Something went wrong. Please call us at (229) 924-0035.';
+    document.getElementById('demo-error').style.display = 'block';
+  });
+}
+</script>
+<script src="/js/chat.js"></script>
+</body>
+</html>
