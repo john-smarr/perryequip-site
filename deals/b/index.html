@@ -396,7 +396,7 @@ gtag('config', 'G-DGVY5FCB2R');
       border-radius: 999px;
       box-shadow: 0 4px 12px rgba(0,0,0,.25);
     }
-    .pbe-top-seller-body { padding: 18px 18px 20px; }
+    .pbe-top-seller-body { padding: 18px 18px 20px; cursor: pointer; }
     .pbe-top-seller-model {
       margin: 0 0 8px;
       color: #fff;
@@ -974,6 +974,16 @@ document.querySelectorAll('.pbe-video-thumb').forEach(container => {
       container.classList.remove('playing');
       video.controls = false;
     }
+  });
+});
+
+/* ── Card body click → go to machine page ── */
+document.querySelectorAll('.pbe-top-seller-body').forEach(function(body) {
+  body.addEventListener('click', function(e) {
+    if (e.target.closest('.pbe-top-seller-link')) return;
+    var card = body.closest('.pbe-top-seller-card');
+    var link = card.querySelector('.pbe-top-seller-image a');
+    if (link) window.location.href = link.href;
   });
 });
 
