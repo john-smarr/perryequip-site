@@ -581,7 +581,7 @@ textarea{min-height:120px;resize:vertical}
 .pbe-chat-launcher { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
 .pbe-chat-avatar { display: none; }
 .pbe-chat-bubble {
-  width: 64px; height: 64px; border-radius: 50%; background: none; color: #fff;
+  width: 72px; height: 72px; border-radius: 50%; background: none; color: #fff;
   border: 3px solid var(--red); cursor: pointer; display: flex; align-items: center; justify-content: center;
   box-shadow: 0 4px 16px rgba(0,0,0,.3); transition: transform .15s;
   position: relative; overflow: hidden; padding: 0;
