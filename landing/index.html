@@ -56,6 +56,12 @@ gtag('config', 'G-DGVY5FCB2R');
   .lp-hero-checks span { display:flex; align-items:center; gap:6px; font-size:13px; color:rgba(255,255,255,.6); font-weight:600; }
   .lp-hero-checks svg { color:#f4c400; flex-shrink:0; }
 
+  /* ── Section CTA (repeated throughout) ── */
+  .lp-section-cta { display:flex; flex-direction:column; gap:12px; margin-top:36px; align-items:center; }
+  .lp-section-cta .lp-btn-call, .lp-section-cta .lp-btn-demo { width:100%; max-width:320px; min-width:220px; justify-content:center; padding:16px 24px; font-size:16px; box-sizing:border-box; line-height:1; }
+  .lp-section-cta .lp-btn-demo { background:#111; color:#fff; }
+  .lp-section-cta .lp-btn-call svg { display:none; }
+
   /* ── Stats Strip ── */
   .lp-stats { padding:0; background:#111; }
   .lp-stats-inner { max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; }
@@ -183,6 +189,9 @@ gtag('config', 'G-DGVY5FCB2R');
     .lp-hero-actions { flex-direction:row; }
     .lp-btn-call, .lp-btn-demo { width:auto; padding:16px 32px; }
     .lp-hero-checks { flex-direction:row; gap:24px; }
+
+    .lp-section-cta { flex-direction:row; justify-content:center; }
+    .lp-section-cta .lp-btn-call, .lp-section-cta .lp-btn-demo { width:240px; max-width:none; box-sizing:border-box; }
 
     .lp-stat { flex:0 0 33.33%; padding:32px 16px; }
     .lp-stat:nth-child(2n) { border-right:1px solid rgba(255,255,255,.08); }
@@ -374,6 +383,10 @@ gtag('config', 'G-DGVY5FCB2R');
         </div>
       </div>
     </div>
+    <div class="lp-section-cta">
+      <a href="tel:+12299240035" class="lp-btn-call"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> Call Now</a>
+      <button class="lp-btn-demo" onclick="openDemo()">Schedule FREE DEMO</button>
+    </div>
   </div>
 </section>
 
@@ -440,6 +453,10 @@ gtag('config', 'G-DGVY5FCB2R');
         </div>
       </div>
 
+    </div>
+    <div class="lp-section-cta">
+      <a href="tel:+12299240035" class="lp-btn-call"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> Call Now</a>
+      <button class="lp-btn-demo" onclick="openDemo()">Schedule FREE DEMO</button>
     </div>
   </div>
 </section>
