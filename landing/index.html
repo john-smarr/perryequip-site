@@ -130,7 +130,11 @@ gtag('config', 'G-DGVY5FCB2R');
   .lp-why-item-body { padding:24px; }
   .lp-why-item-body h3 { font-family:var(--font-display); font-size:20px; font-weight:900; margin:0 0 6px; color:#111; }
   .lp-why-item-body p { font-size:14px; color:#666; margin:0; line-height:1.6; }
-  .lp-why-video { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; cursor:pointer; }
+  .lp-sany-warranty, .lp-sany-video { max-width:800px; margin:0 auto 48px; text-align:center; }
+  .lp-sany-warranty:last-child, .lp-sany-video:last-child { margin-bottom:0; }
+  .lp-sany-warranty h3, .lp-sany-video h3 { font-family:var(--font-display); font-size:22px; font-weight:900; color:#111; margin:0 0 8px; }
+  .lp-sany-warranty p, .lp-sany-video p { font-size:15px; color:#666; margin:0 0 24px; line-height:1.6; }
+  .lp-why-video { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; }
   .lp-why-video iframe { width:100%; height:100%; border:none; }
   .lp-warranty-chart { width:100%; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,.1); }
   .lp-warranty-desktop { display:none; }
@@ -445,26 +449,30 @@ gtag('config', 'G-DGVY5FCB2R');
     </div>
     <div class="lp-why-grid">
       <div class="lp-why-item">
-        <div class="lp-why-item-placeholder">Photo Coming Soon</div>
+        <img class="lp-why-item-img" src="/images/landing-response.jpg" alt="Perry Brothers on-site service" loading="lazy">
         <div class="lp-why-item-body">
           <h3>24-Hour Average Response Time</h3>
           <p>When something goes wrong, our technicians are on-site fast — averaging just 24 hours from call to arrival.</p>
         </div>
       </div>
       <div class="lp-why-item">
-        <div class="lp-why-item-placeholder">Photo Coming Soon</div>
+        <img class="lp-why-item-img" src="/images/landing-parts.png" alt="Parts inventory" loading="lazy">
         <div class="lp-why-item-body">
           <h3>Reliable Parts Inventory</h3>
           <p>Over 30,000 parts in stock and SANY HQ just 2 hours away means same-day or next-day parts delivery.</p>
         </div>
       </div>
       <div class="lp-why-item">
-        <img class="lp-why-item-img" src="/images/deals-hero.jpg" alt="Perry Brothers team" loading="lazy">
+        <img class="lp-why-item-img" src="/images/landing-team.jpg" alt="Perry Brothers team on-site" loading="lazy">
         <div class="lp-why-item-body">
           <h3>Small Team Committed to Keeping You Running</h3>
           <p>We're not a corporate call center. When you call, you talk to real people who know your equipment and your business.</p>
         </div>
       </div>
+    </div>
+    <div class="lp-section-cta">
+      <a href="tel:+12299240035" class="lp-btn-call"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> Call Now</a>
+      <button class="lp-btn-demo" onclick="openDemo()">Schedule FREE DEMO</button>
     </div>
   </div>
 </section>
@@ -476,24 +484,25 @@ gtag('config', 'G-DGVY5FCB2R');
       <h2 class="lp-why-title">Why a SANY Machine?</h2>
       <p class="lp-why-sub">World-class equipment backed by an unbeatable warranty.</p>
     </div>
-    <div class="lp-why-grid">
-      <div class="lp-why-item">
-        <img class="lp-warranty-chart lp-warranty-desktop" src="/images/warranty-comparison.png" alt="SANY warranty comparison chart — 5 years, 5000 hours, technician travel covered" loading="lazy">
-        <img class="lp-warranty-chart lp-warranty-mobile" src="/images/warranty-comparison-mobile.jpg" alt="SANY warranty comparison chart — 5 years, 5000 hours, technician travel covered" loading="lazy">
-        <div class="lp-why-item-body">
-          <h3>Industry-Leading 5 Year / 5,000 Hour Warranty</h3>
-          <p>No other brand comes close. SANY covers more, longer — including technician travel up to 300 miles.</p>
-        </div>
+
+    <div class="lp-sany-warranty">
+      <h3>Industry-Leading 5 Year / 5,000 Hour Warranty</h3>
+      <p>No other brand comes close. SANY covers more, longer — including technician travel up to 300 miles.</p>
+      <img class="lp-warranty-chart lp-warranty-desktop" src="/images/warranty-comparison.png" alt="SANY warranty comparison chart" loading="lazy">
+      <img class="lp-warranty-chart lp-warranty-mobile" src="/images/warranty-comparison-mobile.jpg" alt="SANY warranty comparison chart" loading="lazy">
+    </div>
+
+    <div class="lp-sany-video">
+      <h3>Built with Quality in Mind</h3>
+      <p>See inside the SANY factory — precision engineering and rigorous quality control on every machine that rolls off the line.</p>
+      <div class="lp-why-video">
+        <iframe src="https://www.youtube.com/embed/M2SE6mqVpLU" title="SANY Factory Tour" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
       </div>
-      <div class="lp-why-item">
-        <div class="lp-why-video">
-          <iframe src="https://www.youtube.com/embed/M2SE6mqVpLU" title="SANY Factory Tour" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-        </div>
-        <div class="lp-why-item-body">
-          <h3>Built with Quality in Mind</h3>
-          <p>See inside the SANY factory — precision engineering and rigorous quality control on every machine that rolls off the line.</p>
-        </div>
-      </div>
+    </div>
+
+    <div class="lp-section-cta">
+      <a href="tel:+12299240035" class="lp-btn-call"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> Call Now</a>
+      <button class="lp-btn-demo" onclick="openDemo()">Schedule FREE DEMO</button>
     </div>
   </div>
 </section>
