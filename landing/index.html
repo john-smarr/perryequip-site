@@ -153,24 +153,41 @@ gtag('config', 'G-DGVY5FCB2R');
   }
   .lp-trust-logo img { max-height:100%; max-width:100px; object-fit:contain; }
 
-  /* ── Bottom CTA ── */
-  .lp-cta { background:#111; padding:40px 16px; text-align:center; }
-  .lp-cta h2 {
-    font-family:var(--font-display); font-size:24px; font-weight:900;
-    color:#fff; margin:0 0 10px;
+  /* ── Bottom CTA with Form ── */
+  .lp-bottom-cta { background:#111; padding:48px 16px; }
+  .lp-bottom-cta-inner { max-width:1100px; margin:0 auto; display:flex; flex-direction:column; gap:32px; }
+  .lp-bottom-cta-left h2 {
+    font-family:var(--font-display); font-size:26px; font-weight:900;
+    color:#fff; margin:0 0 12px;
   }
-  .lp-cta p { font-size:14px; color:rgba(255,255,255,.55); margin:0 0 24px; }
-  .lp-cta-actions { display:flex; flex-direction:column; gap:10px; max-width:320px; margin:0 auto; }
-  .lp-cta-actions .lp-btn-call, .lp-cta-actions .lp-btn-demo { width:100%; }
-
-  /* ── Bottom Trust Strip ── */
-  .lp-strip { background:#0a0a0a; padding:14px 16px; border-top:1px solid rgba(255,255,255,.06); }
-  .lp-strip-inner {
-    max-width:1200px; margin:0 auto; display:flex; justify-content:center; align-items:center;
-    gap:12px; flex-wrap:wrap;
+  .lp-bottom-cta-left p { font-size:14px; color:rgba(255,255,255,.55); margin:0 0 20px; line-height:1.6; }
+  .lp-bottom-checks { list-style:none; margin:0 0 24px; padding:0; display:flex; flex-direction:column; gap:12px; }
+  .lp-bottom-checks li { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:600; color:rgba(255,255,255,.85); }
+  .lp-bottom-checks li svg { flex-shrink:0; }
+  .lp-bottom-phone {
+    display:inline-flex; align-items:center; gap:10px; color:#f4c400; font-size:18px; font-weight:800;
+    text-decoration:none; padding-top:16px; border-top:1px solid rgba(255,255,255,.1); margin-top:4px;
   }
-  .lp-strip-item { display:flex; align-items:center; gap:5px; font-size:10px; color:rgba(255,255,255,.4); font-weight:600; }
-  .lp-strip-item svg { flex-shrink:0; color:#f4c400; width:12px; height:12px; }
+  .lp-bottom-phone svg { color:#f4c400; }
+  .lp-bottom-form {
+    background:#fff; border-radius:14px; padding:24px 20px; box-shadow:0 8px 32px rgba(0,0,0,.2);
+  }
+  .lp-bottom-form h3 { font-family:var(--font-display); font-size:20px; font-weight:900; color:#111; margin:0 0 16px; text-align:center; }
+  .lp-bottom-form input[type="text"],
+  .lp-bottom-form input[type="tel"],
+  .lp-bottom-form input[type="date"] {
+    width:100%; padding:13px 14px; border:1px solid #e0e0e0; border-radius:6px; font-size:16px;
+    font-family:inherit; background:#fafafa; margin-bottom:10px; box-sizing:border-box;
+    transition:border .15s;
+  }
+  .lp-bottom-form input:focus { border-color:var(--red); outline:none; background:#fff; }
+  .lp-bottom-form input::placeholder { color:#aaa; }
+  .lp-bottom-submit {
+    width:100%; padding:16px; background:var(--red); color:#fff; border:none; border-radius:8px;
+    font-size:16px; font-weight:800; cursor:pointer; font-family:inherit; margin-top:4px;
+    transition:background .15s;
+  }
+  .lp-bottom-submit:hover { background:#c00; }
 
   /* ── Demo Modal ── */
   .demo-overlay { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,.6); z-index:10000; justify-content:center; align-items:flex-end; }
@@ -251,13 +268,13 @@ gtag('config', 'G-DGVY5FCB2R');
     .lp-trust-logo { width:calc(20% - 24px); height:80px; }
     .lp-trust-logo img { max-width:170px; }
 
-    .lp-cta { padding:64px 24px; }
-    .lp-cta h2 { font-size:36px; }
-    .lp-cta-actions { flex-direction:row; justify-content:center; max-width:none; }
-    .lp-cta-actions .lp-btn-call, .lp-cta-actions .lp-btn-demo { width:auto; }
-
-    .lp-strip-inner { gap:28px; }
-    .lp-strip-item { font-size:12px; }
+    .lp-bottom-cta { padding:64px 24px; }
+    .lp-bottom-cta-inner { flex-direction:row; gap:48px; align-items:center; }
+    .lp-bottom-cta-left { flex:1; }
+    .lp-bottom-cta-left h2 { font-size:34px; }
+    .lp-bottom-cta-right { flex:0 0 400px; }
+    .lp-bottom-checks li { font-size:16px; }
+    .lp-bottom-phone { font-size:22px; }
 
     .demo-overlay { align-items:center; }
     .demo-panel { width:540px; max-width:95vw; max-height:90vh; border-radius:16px; }
@@ -303,12 +320,12 @@ gtag('config', 'G-DGVY5FCB2R');
     .lp-trust-logo { width:calc(20% - 30px); height:85px; }
     .lp-trust-logo img { max-width:180px; }
 
-    .lp-cta { padding:80px 24px; }
-    .lp-cta h2 { font-size:48px; }
-    .lp-cta p { font-size:18px; }
-
-    .lp-strip-inner { gap:32px; }
-    .lp-strip-item { font-size:13px; }
+    .lp-bottom-cta { padding:80px 24px; }
+    .lp-bottom-cta-left h2 { font-size:42px; }
+    .lp-bottom-cta-left p { font-size:17px; }
+    .lp-bottom-cta-right { flex:0 0 440px; }
+    .lp-bottom-form { padding:32px 28px; }
+    .lp-bottom-checks li { font-size:17px; }
   }
 </style>
 </head>
@@ -641,29 +658,47 @@ gtag('config', 'G-DGVY5FCB2R');
   </div>
 </section>
 
-<!-- ═══════════ BOTTOM CTA ═══════════ -->
-<section class="lp-cta">
-  <h2>Ready to Make the Switch?</h2>
-  <p>See for yourself why over 500 customers trust Perry Brothers Equipment.</p>
-  <div class="lp-cta-actions">
-    <a href="tel:+12299240035" class="lp-btn-call">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-      Call Now
-    </a>
-    <button class="lp-btn-demo" onclick="openDemo()">Schedule FREE DEMO</button>
+<!-- ═══════════ BOTTOM CTA WITH INLINE FORM ═══════════ -->
+<section class="lp-bottom-cta">
+  <div class="lp-bottom-cta-inner">
+    <div class="lp-bottom-cta-left">
+      <div class="lp-hero-rating" style="margin-bottom:20px;">
+        <span class="lp-hero-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <span style="font-size:12px;color:rgba(255,255,255,.5);font-weight:600;">Trusted by 500+ Customers</span>
+      </div>
+      <h2>Ready to Make the Switch?</h2>
+      <p>See for yourself why over 500 customers trust Perry Brothers Equipment for sales, service, and support.</p>
+      <ul class="lp-bottom-checks">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f4c400" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Award-winning service department</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f4c400" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> 24-hour average response time</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f4c400" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> 30,000+ parts in stock</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f4c400" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Industry-leading 5yr / 5,000hr warranty</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f4c400" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Free demos — we bring the machine to you</li>
+      </ul>
+      <a href="tel:+12299240035" class="lp-bottom-phone">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        (229) 924-0035
+      </a>
+    </div>
+    <div class="lp-bottom-cta-right">
+      <div class="lp-bottom-form">
+        <h3>Schedule a FREE Demo</h3>
+        <input type="text" id="btm-fname" placeholder="First Name *">
+        <input type="text" id="btm-lname" placeholder="Last Name *">
+        <input type="tel" id="btm-phone" placeholder="Phone *">
+        <input type="text" id="btm-zip" placeholder="Zip Code *">
+        <input type="date" id="btm-date">
+        <input type="text" id="btm-hp" name="website" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;">
+        <p id="btm-error" style="color:var(--red);font-size:13px;margin:6px 0;display:none;"></p>
+        <button class="lp-bottom-submit" onclick="submitBottomForm()">Schedule My FREE Demo</button>
+        <div id="btm-success" style="display:none;text-align:center;padding:20px 0;">
+          <h3 style="color:#28a745;margin:0 0 8px;">Demo Requested!</h3>
+          <p style="color:#666;font-size:14px;margin:0;">We'll reach out within 1 business day.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
-
-<!-- ═══════════ BOTTOM TRUST STRIP ═══════════ -->
-<div class="lp-strip">
-  <div class="lp-strip-inner">
-    <span class="lp-strip-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 30,000+ Parts in Stock</span>
-    <span class="lp-strip-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 24hr Avg Response</span>
-    <span class="lp-strip-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> #3 Equipment Co. Worldwide</span>
-    <span class="lp-strip-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 5yr / 5,000hr Warranty</span>
-    <span class="lp-strip-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Free Demos</span>
-  </div>
-</div>
 
 <footer>
   <div class="footer-inner">
@@ -773,6 +808,51 @@ function submitDemo() {
   }).catch(function() {
     document.getElementById('demo-error').textContent = 'Something went wrong. Please call us at (229) 924-0035.';
     document.getElementById('demo-error').style.display = 'block';
+  });
+}
+
+/* ── Bottom inline form submit ── */
+var btmOpenedAt = Date.now();
+function submitBottomForm() {
+  var fname = document.getElementById('btm-fname').value.trim();
+  var lname = document.getElementById('btm-lname').value.trim();
+  var phone = document.getElementById('btm-phone').value.trim();
+  var zip = document.getElementById('btm-zip').value.trim();
+  var err = document.getElementById('btm-error');
+
+  if (!fname || !lname || !phone || !zip) {
+    err.textContent = 'Please fill out all required fields.';
+    err.style.display = 'block';
+    return;
+  }
+  if (document.getElementById('btm-hp').value) { return; }
+  var elapsed = Date.now() - btmOpenedAt;
+  if (elapsed < 3000) { return; }
+  err.style.display = 'none';
+
+  var data = {
+    first_name: fname, last_name: lname, phone: phone, zip: zip,
+    machine: 'Landing Page Inquiry',
+    preferred_date: document.getElementById('btm-date').value || '',
+    _hp: document.getElementById('btm-hp').value, _ts: elapsed
+  };
+
+  fetch('https://raspy-cell-4751.lance-74b.workers.dev/api/demo', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  }).then(function(res) { return res.json(); }).then(function(result) {
+    if (result.ok) {
+      document.querySelector('.lp-bottom-form h3').style.display = 'none';
+      document.querySelectorAll('.lp-bottom-form input, .lp-bottom-submit, #btm-error').forEach(function(el) { el.style.display = 'none'; });
+      document.getElementById('btm-success').style.display = 'block';
+    } else {
+      err.textContent = 'Something went wrong. Please call us at (229) 924-0035.';
+      err.style.display = 'block';
+    }
+  }).catch(function() {
+    err.textContent = 'Something went wrong. Please call us at (229) 924-0035.';
+    err.style.display = 'block';
   });
 }
 </script>
