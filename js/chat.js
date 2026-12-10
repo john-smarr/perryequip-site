@@ -10,3 +10,11 @@
     document.body.appendChild(s);
   }
 })();
+
+/* GA4 — Track phone call link clicks */
+document.addEventListener('click', function(e) {
+  var link = e.target.closest('a[href^="tel:"]');
+  if (link && typeof gtag === 'function') {
+    gtag('event', 'contact', { event_category: 'phone', event_label: 'call_click' });
+  }
+});
