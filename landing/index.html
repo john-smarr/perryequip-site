@@ -76,6 +76,13 @@ gtag('config', 'G-DGVY5FCB2R');
     color:#f4c400; line-height:1; margin-bottom:4px;
   }
   .lp-stat-label { font-size:11px; color:rgba(255,255,255,.5); line-height:1.4; text-transform:uppercase; letter-spacing:.04em; font-weight:600; }
+  .lp-stats-trust { background:#fff; padding:24px 0; overflow:hidden; border-top:1px solid #eee; }
+  .lp-stats-trust-track {
+    display:flex; align-items:center; gap:48px; width:max-content;
+    animation:lp-scroll 140s linear infinite;
+  }
+  .lp-stats-trust-track img { height:65px; max-width:170px; object-fit:contain; flex-shrink:0; }
+  @keyframes lp-scroll { 0% { transform:translateX(0); } 100% { transform:translateX(-50%); } }
 
   /* ── Benefits Strip ── */
   .lp-benefits { background:#fff; padding:40px 16px; border-bottom:1px solid #eee; }
@@ -116,29 +123,37 @@ gtag('config', 'G-DGVY5FCB2R');
   .lp-why-perry { background:#fff; }
   .lp-why-sany { background:#f7f7f7; }
   .lp-why-inner { max-width:1100px; margin:0 auto; }
-  .lp-why-head { text-align:center; margin-bottom:32px; }
+  .lp-why-head { text-align:center; margin-bottom:40px; }
   .lp-why-title {
     font-family:var(--font-display); font-size:28px; font-weight:900;
     margin:0 0 8px; color:#111;
   }
   .lp-why-sub { font-size:15px; color:#666; margin:0; }
-  .lp-why-grid { display:grid; grid-template-columns:1fr; gap:24px; }
-  .lp-why-item { display:flex; flex-direction:column; border-radius:16px; overflow:hidden; background:#fff; box-shadow:0 2px 12px rgba(0,0,0,.06); }
-  .lp-why-sany .lp-why-item { background:#fff; }
-  .lp-why-item-img { width:100%; height:200px; object-fit:cover; display:block; background:#e8e8e8; }
-  .lp-why-item-placeholder { width:100%; height:200px; background:#e0e0e0; display:flex; align-items:center; justify-content:center; color:#999; font-size:14px; font-weight:600; }
-  .lp-why-item-body { padding:24px; }
-  .lp-why-item-body h3 { font-family:var(--font-display); font-size:20px; font-weight:900; margin:0 0 6px; color:#111; }
-  .lp-why-item-body p { font-size:14px; color:#666; margin:0; line-height:1.6; }
-  .lp-sany-warranty, .lp-sany-video { max-width:800px; margin:0 auto 48px; text-align:center; }
-  .lp-sany-warranty:last-child, .lp-sany-video:last-child { margin-bottom:0; }
-  .lp-sany-warranty h3, .lp-sany-video h3 { font-family:var(--font-display); font-size:22px; font-weight:900; color:#111; margin:0 0 8px; }
-  .lp-sany-warranty p, .lp-sany-video p { font-size:15px; color:#666; margin:0 0 24px; line-height:1.6; }
+
+  /* Zigzag rows */
+  .lp-zigzag { display:flex; flex-direction:column; gap:72px; }
+  .lp-zigzag-row { display:flex; flex-direction:column; gap:24px; align-items:center; }
+  .lp-zigzag-img { width:100%; border-radius:16px; overflow:hidden; }
+  .lp-zigzag-img img { width:100%; height:260px; object-fit:cover; display:block; }
+  .lp-zigzag-content { width:100%; }
+  .lp-zigzag-content h3 {
+    font-family:var(--font-display); font-size:24px; font-weight:900;
+    margin:0 0 12px; color:#111;
+  }
+  .lp-zigzag-content p { font-size:15px; color:#666; margin:0 0 20px; line-height:1.6; }
+  .lp-zigzag-checks { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
+  .lp-zigzag-checks li {
+    display:flex; align-items:flex-start; gap:12px; font-size:16px; font-weight:600; color:#111; line-height:1.4;
+  }
+  .lp-zigzag-checks li svg { flex-shrink:0; margin-top:2px; }
+  .lp-zigzag-img-warranty { overflow:visible; }
+  .lp-zigzag-img-warranty img { width:100%; height:auto !important; object-fit:contain; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,.1); }
+  .lp-zigzag-img-video { border-radius:0; overflow:visible; }
+  .lp-zigzag-img-video .lp-why-video { border-radius:12px; overflow:hidden; }
+  img.lp-warranty-desktop { display:none !important; }
+  img.lp-warranty-mobile { display:block !important; }
   .lp-why-video { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; }
   .lp-why-video iframe { width:100%; height:100%; border:none; }
-  .lp-warranty-chart { width:100%; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,.1); }
-  .lp-warranty-desktop { display:none; }
-  .lp-warranty-mobile { display:block; }
 
   /* ── Trust Logos ── */
   .lp-trust { background:#fff; padding:40px 16px; }
@@ -230,12 +245,18 @@ gtag('config', 'G-DGVY5FCB2R');
     .lp-review-body { padding:24px; }
     .lp-review-text { font-size:15px; }
 
-    .lp-warranty-desktop { display:block; }
+    img.lp-warranty-desktop { display:block !important; }
+    img.lp-warranty-mobile { display:none !important; }
     .lp-warranty-mobile { display:none; }
     .lp-why { padding:64px 24px; }
     .lp-why-title { font-size:36px; }
-    .lp-why-grid { grid-template-columns:repeat(2,1fr); }
-    .lp-why-item-img { height:220px; }
+    .lp-zigzag-row { flex-direction:row; gap:40px; }
+    .lp-zigzag-row.lp-zigzag-reverse { flex-direction:row-reverse; }
+    .lp-zigzag-img { width:50%; flex-shrink:0; }
+    .lp-zigzag-img img { height:320px; }
+    .lp-zigzag-content { width:50%; }
+    .lp-zigzag-content h3 { font-size:28px; }
+    .lp-zigzag-checks li { font-size:17px; }
 
     .lp-trust { padding:48px 24px; }
     .lp-trust-logos { gap:28px; }
@@ -285,8 +306,9 @@ gtag('config', 'G-DGVY5FCB2R');
 
     .lp-why { padding:80px 24px; }
     .lp-why-title { font-size:44px; }
-    .lp-why-grid { grid-template-columns:repeat(3,1fr); }
-    .lp-why-item-img { height:240px; }
+    .lp-zigzag-img img { height:380px; }
+    .lp-zigzag-content h3 { font-size:32px; }
+    .lp-zigzag-checks li { font-size:18px; }
 
     .lp-trust { padding:56px 24px; }
     .lp-trust-logos { gap:36px; }
@@ -366,8 +388,50 @@ gtag('config', 'G-DGVY5FCB2R');
     <div class="lp-stat"><div class="lp-stat-num">$675</div><div class="lp-stat-label">Monthly Savings</div></div>
     <div class="lp-stat"><div class="lp-stat-num">#3</div><div class="lp-stat-label">Largest in the World</div></div>
   </div>
+  <div class="lp-stats-trust">
+    <div class="lp-stats-trust-track">
+      <img src="/images/trust-jdh-equipment.jpg" alt="JDH Equipment">
+      <img src="/images/trust-bill-patterson.png" alt="Bill Patterson Construction">
+      <img src="/images/trust-browns-septic.png" alt="Brown's Septic">
+      <img src="/images/trust-arabi-gin.png" alt="Arabi Gin Co.">
+      <img src="/images/trust-griffin-grading.png" alt="Griffin Grading">
+      <img src="/images/trust-lra-constructors.png" alt="LRA Constructors">
+      <img src="/images/trust-lee-redimix.png" alt="LEE RediMix">
+      <img src="/images/trust-southern-oaks.png" alt="Southern Oaks Nursery">
+      <img src="/images/trust-ponder-concrete.png" alt="Ponder Concrete">
+      <img src="/images/trust-eager-beaver.png" alt="Eager Beaver">
+      <img src="/images/trust-golden-excavator.png" alt="Golden Excavator">
+      <img src="/images/trust-mark-davis.png" alt="Mark Davis Construction">
+      <img src="/images/trust-hughes-companies.png" alt="Hughes Companies">
+      <img src="/images/trust-excavator-mfg.png" alt="Excavator MFG">
+      <img src="/images/trust-jm-dozer.png" alt="J&amp;M Dozer Service">
+      <img src="/images/trust-sevenfold.png" alt="Sevenfold Construction">
+      <img src="/images/trust-hayden.png" alt="Hayden">
+      <img src="/images/trust-gclm.png" alt="GCLM">
+      <img src="/images/trust-wildgray.png" alt="WildGray Landworks">
+      <!-- duplicate for seamless loop -->
+      <img src="/images/trust-jdh-equipment.jpg" alt="JDH Equipment">
+      <img src="/images/trust-bill-patterson.png" alt="Bill Patterson Construction">
+      <img src="/images/trust-browns-septic.png" alt="Brown's Septic">
+      <img src="/images/trust-arabi-gin.png" alt="Arabi Gin Co.">
+      <img src="/images/trust-griffin-grading.png" alt="Griffin Grading">
+      <img src="/images/trust-lra-constructors.png" alt="LRA Constructors">
+      <img src="/images/trust-lee-redimix.png" alt="LEE RediMix">
+      <img src="/images/trust-southern-oaks.png" alt="Southern Oaks Nursery">
+      <img src="/images/trust-ponder-concrete.png" alt="Ponder Concrete">
+      <img src="/images/trust-eager-beaver.png" alt="Eager Beaver">
+      <img src="/images/trust-golden-excavator.png" alt="Golden Excavator">
+      <img src="/images/trust-mark-davis.png" alt="Mark Davis Construction">
+      <img src="/images/trust-hughes-companies.png" alt="Hughes Companies">
+      <img src="/images/trust-excavator-mfg.png" alt="Excavator MFG">
+      <img src="/images/trust-jm-dozer.png" alt="J&amp;M Dozer Service">
+      <img src="/images/trust-sevenfold.png" alt="Sevenfold Construction">
+      <img src="/images/trust-hayden.png" alt="Hayden">
+      <img src="/images/trust-gclm.png" alt="GCLM">
+      <img src="/images/trust-wildgray.png" alt="WildGray Landworks">
+    </div>
+  </div>
 </section>
-
 
 <!-- ═══════════ REVIEWS ═══════════ -->
 <section class="lp-reviews">
@@ -447,28 +511,62 @@ gtag('config', 'G-DGVY5FCB2R');
       <h2 class="lp-why-title">Why Perry Brothers Equipment?</h2>
       <p class="lp-why-sub">The difference is in the support.</p>
     </div>
-    <div class="lp-why-grid">
-      <div class="lp-why-item">
-        <img class="lp-why-item-img" src="/images/landing-response.jpg" alt="Perry Brothers on-site service" loading="lazy">
-        <div class="lp-why-item-body">
+    <div class="lp-zigzag">
+
+      <div class="lp-zigzag-row lp-zigzag-reverse">
+        <div class="lp-zigzag-img"><img src="/images/landing-awards.png" alt="Perry Brothers SANY Awards" loading="lazy" style="object-fit:contain;background:#f0f0f0;border-radius:12px;padding:16px;"></div>
+        <div class="lp-zigzag-content">
+          <img src="/images/landing-platinum.png" alt="SANY Platinum Dealer" style="height:80px;margin-bottom:16px;" loading="lazy">
+          <h3>Award-Winning Service Department</h3>
+          <p>Perry Brothers Equipment is a SANY Platinum Dealer — recognized for excellence in sales, service, and customer support.</p>
+          <ul class="lp-zigzag-checks">
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d91f11" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> SANY Platinum Dealer</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d91f11" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Top Market Share Dealer</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d91f11" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Dealer Excellence Award</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d91f11" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Best Service Provider Award</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lp-zigzag-row">
+        <div class="lp-zigzag-img"><img src="/images/landing-response.jpg" alt="Perry Brothers on-site service" loading="lazy"></div>
+        <div class="lp-zigzag-content">
           <h3>24-Hour Average Response Time</h3>
-          <p>When something goes wrong, our technicians are on-site fast — averaging just 24 hours from call to arrival.</p>
+          <p>When something goes wrong, our technicians are on-site fast — not next week, not "we'll get back to you."</p>
+          <ul class="lp-zigzag-checks">
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d91f11" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> On-site within 24 hours on average</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d91f11" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Mobile service trucks for field repairs</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d91f11" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Warranty covers technician travel up to 300 miles</li>
+          </ul>
         </div>
       </div>
-      <div class="lp-why-item">
-        <img class="lp-why-item-img" src="/images/landing-parts.png" alt="Parts inventory" loading="lazy">
-        <div class="lp-why-item-body">
+
+      <div class="lp-zigzag-row lp-zigzag-reverse">
+        <div class="lp-zigzag-img"><img src="/images/landing-parts.png" alt="Parts inventory" loading="lazy"></div>
+        <div class="lp-zigzag-content">
           <h3>Reliable Parts Inventory</h3>
-          <p>Over 30,000 parts in stock and SANY HQ just 2 hours away means same-day or next-day parts delivery.</p>
+          <p>Downtime costs money. That's why we keep over 30,000 parts in stock and ready to ship.</p>
+          <ul class="lp-zigzag-checks">
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d91f11" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> 30,000+ parts in stock</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d91f11" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> SANY HQ just 2 hours away</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d91f11" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Same-day or next-day delivery</li>
+          </ul>
         </div>
       </div>
-      <div class="lp-why-item">
-        <img class="lp-why-item-img" src="/images/landing-team.jpg" alt="Perry Brothers team on-site" loading="lazy">
-        <div class="lp-why-item-body">
+
+      <div class="lp-zigzag-row">
+        <div class="lp-zigzag-img"><img src="/images/landing-team.jpg" alt="Perry Brothers team on-site" loading="lazy"></div>
+        <div class="lp-zigzag-content">
           <h3>Small Team Committed to Keeping You Running</h3>
           <p>We're not a corporate call center. When you call, you talk to real people who know your equipment and your business.</p>
+          <ul class="lp-zigzag-checks">
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d91f11" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Direct access to your service team</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d91f11" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Family-owned since 1991</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d91f11" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> We know your machine and your business</li>
+          </ul>
         </div>
       </div>
+
     </div>
     <div class="lp-section-cta">
       <a href="tel:+12299240035" class="lp-btn-call"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> Call Now</a>
@@ -484,22 +582,42 @@ gtag('config', 'G-DGVY5FCB2R');
       <h2 class="lp-why-title">Why a SANY Machine?</h2>
       <p class="lp-why-sub">World-class equipment backed by an unbeatable warranty.</p>
     </div>
+    <div class="lp-zigzag">
 
-    <div class="lp-sany-warranty">
-      <h3>Industry-Leading 5 Year / 5,000 Hour Warranty</h3>
-      <p>No other brand comes close. SANY covers more, longer — including technician travel up to 300 miles.</p>
-      <img class="lp-warranty-chart lp-warranty-desktop" src="/images/warranty-comparison.png" alt="SANY warranty comparison chart" loading="lazy">
-      <img class="lp-warranty-chart lp-warranty-mobile" src="/images/warranty-comparison-mobile.jpg" alt="SANY warranty comparison chart" loading="lazy">
-    </div>
-
-    <div class="lp-sany-video">
-      <h3>Built with Quality in Mind</h3>
-      <p>See inside the SANY factory — precision engineering and rigorous quality control on every machine that rolls off the line.</p>
-      <div class="lp-why-video">
-        <iframe src="https://www.youtube.com/embed/M2SE6mqVpLU" title="SANY Factory Tour" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      <div class="lp-zigzag-row lp-zigzag-reverse">
+        <div class="lp-zigzag-img lp-zigzag-img-warranty">
+          <img class="lp-warranty-desktop" src="/images/warranty-comparison.png" alt="SANY warranty comparison chart" loading="lazy">
+          <img class="lp-warranty-mobile" src="/images/warranty-comparison-mobile.jpg" alt="SANY warranty comparison chart" loading="lazy">
+        </div>
+        <div class="lp-zigzag-content">
+          <h3>Industry-Leading 5 Year / 5,000 Hour Warranty</h3>
+          <p>No other brand comes close. SANY covers more, longer — including technician travel up to 300 miles.</p>
+          <ul class="lp-zigzag-checks">
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d91f11" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> 5 years / 5,000 hours — over 2x the competition</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d91f11" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Technician travel covered up to 300 miles</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d91f11" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Bumper-to-bumper coverage</li>
+          </ul>
+        </div>
       </div>
-    </div>
 
+      <div class="lp-zigzag-row">
+        <div class="lp-zigzag-img lp-zigzag-img-video">
+          <div class="lp-why-video">
+            <iframe src="https://www.youtube.com/embed/M2SE6mqVpLU" title="SANY Factory Tour" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+        </div>
+        <div class="lp-zigzag-content">
+          <h3>Built with Quality in Mind</h3>
+          <p>See inside the SANY factory — precision engineering and rigorous quality control on every machine.</p>
+          <ul class="lp-zigzag-checks">
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d91f11" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> #3 largest equipment manufacturer in the world</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d91f11" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> State-of-the-art manufacturing facilities</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d91f11" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Rigorous quality control on every machine</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
     <div class="lp-section-cta">
       <a href="tel:+12299240035" class="lp-btn-call"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> Call Now</a>
       <button class="lp-btn-demo" onclick="openDemo()">Schedule FREE DEMO</button>
