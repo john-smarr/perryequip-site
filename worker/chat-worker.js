@@ -436,6 +436,7 @@ async function handleRental(request, env) {
     addRow("Delivery", body.delivery ? '<span style="display:inline-block;padding:3px 12px;border-radius:999px;background:#16a34a;color:#fff;font-size:12px;font-weight:700;">Yes — to jobsite</span>' : "No");
     addRow("Start Date", body.start_date);
     addRow("Duration", body.duration);
+    addRow("Source Page", body.source || "/rentals/");
 
     var htmlBody = '<!DOCTYPE html><html><body style="margin:0;padding:0;background:#f4f4f4;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;">' +
       '<div style="max-width:560px;margin:24px auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);">' +
@@ -446,7 +447,7 @@ async function handleRental(request, env) {
         '</div>' +
         '<table style="width:100%;border-collapse:collapse;margin:8px 0;" cellpadding="0" cellspacing="0">' + rows + '</table>' +
         '<div style="padding:16px 28px;border-top:1px solid #eee;text-align:center;">' +
-          '<p style="margin:0;font-size:11px;color:#bbb;">Sent from perryequip.com rental form</p>' +
+          '<p style="margin:0;font-size:11px;color:#bbb;">Sent from perryequip.com' + (body.source || "/rentals/") + '</p>' +
         '</div>' +
       '</div></body></html>';
 
@@ -459,7 +460,8 @@ async function handleRental(request, env) {
       "Address: " + address + "\n" +
       "Delivery: " + (body.delivery ? "Yes" : "No") + "\n" +
       "Start Date: " + (body.start_date || "Not specified") + "\n" +
-      "Duration: " + (body.duration || "Not specified") + "\n";
+      "Duration: " + (body.duration || "Not specified") + "\n" +
+      "Source Page: " + (body.source || "/rentals/") + "\n";
 
     await fetch("https://api.sendgrid.com/v3/mail/send", {
       method: "POST",
