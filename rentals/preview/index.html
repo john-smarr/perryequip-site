@@ -852,7 +852,7 @@ function submitRental() {
     start_date: document.getElementById('rent-start').value || '',
     duration: durEl ? durEl.value : '',
     _hp: document.getElementById('rent-website').value,
-    _ts: elapsed
+    _ts: elapsed, source: window.location.pathname
   };
 
   fetch('https://raspy-cell-4751.lance-74b.workers.dev/api/rental', {

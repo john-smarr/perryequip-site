@@ -841,7 +841,7 @@ function submitDemo() {
     machine: overlay.dataset.machine || 'Landing Page Inquiry',
     preferred_date: document.getElementById('demo-date').value || '',
     _hp: document.getElementById('demo-website').value,
-    _ts: elapsed
+    _ts: elapsed, source: window.location.pathname
   };
 
   fetch('https://raspy-cell-4751.lance-74b.workers.dev/api/demo', {
@@ -889,7 +889,7 @@ function submitBottomForm() {
     first_name: fname, last_name: lname, phone: phone, zip: zip,
     machine: 'Landing Page Inquiry',
     preferred_date: document.getElementById('btm-date').value || '',
-    _hp: document.getElementById('btm-hp').value, _ts: elapsed
+    _hp: document.getElementById('btm-hp').value, _ts: elapsed, source: window.location.pathname
   };
 
   fetch('https://raspy-cell-4751.lance-74b.workers.dev/api/demo', {
