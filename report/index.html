@@ -288,15 +288,31 @@ function initGIS() {
     client_id: GA_CLIENT_ID,
     scope: "https://www.googleapis.com/auth/analytics.readonly",
     callback: function(tokenResponse) {
-      if (tokenResponse && tokenResponse.access_token) {
+      if (tokenResponse.error) {
+        showGA4Error("Google auth error: " + tokenResponse.error + (tokenResponse.error_description ? " — " + tokenResponse.error_description : ""));
+        return;
+      }
+      if (tokenResponse.access_token) {
         gaAccessToken = tokenResponse.access_token;
-        gapi.client.setToken({ access_token: gaAccessToken });
         gaReady = true;
         fetchAllGA4();
+      } else {
+        showGA4Error("No access token received. Check that the Google Analytics Data API is enabled in your Google Cloud project.");
       }
+    },
+    error_callback: function(err) {
+      showGA4Error("Sign-in failed: " + (err.message || err.type || "Unknown error"));
     }
   });
   showGA4SignIn();
+}
+
+function showGA4Error(msg) {
+  var html = '<div style="text-align:center;padding:24px;">' +
+    '<p style="color:#ea0000;margin-bottom:12px;font-weight:600;">' + msg + '</p>' +
+    '<button onclick="signInGoogle()" style="padding:12px 28px;background:#4285f4;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:8px;">Try Again</button>' +
+    '</div>';
+  document.getElementById("top-pages").innerHTML = html;
 }
 
 function showGA4SignIn() {
