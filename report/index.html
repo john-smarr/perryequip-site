@@ -157,6 +157,12 @@
       </div>
     </div>
 
+    <!-- Lead Sources -->
+    <div class="report-section" id="lead-sources-section">
+      <h2>Leads by Source Page</h2>
+      <div id="lead-sources"><div class="loading"><div class="spinner"></div><br>Loading...</div></div>
+    </div>
+
     <!-- Top Pages -->
     <div class="report-section">
       <h2>Top Pages</h2>
@@ -509,10 +515,41 @@ function loadLeads() {
     document.getElementById("s-rental").textContent = totalRental;
     document.getElementById("s-contact").textContent = Math.max(0, totalAll - totalDemo - totalRental);
 
+    /* Source breakdown */
+    var sources = data.sources || {};
+    var byType = data.sourcesByType || {};
+    var sourceLabels = {
+      home: "Homepage (/)",
+      landing: "Landing (/landing/)",
+      landinga: "Landing A (/landing/a/)",
+      landingb: "Landing B (/landing/b/)",
+      deals: "Deals (/deals/)",
+      dealsa: "Deals A (/deals/a/)",
+      dealsb: "Deals B (/deals/b/)",
+      rentals: "Rentals (/rentals/)",
+      contact: "Contact (/contact/)"
+    };
+    var sorted = Object.keys(sources).filter(function(k) { return sources[k] > 0; }).sort(function(a, b) { return sources[b] - sources[a]; });
+    if (sorted.length > 0) {
+      var maxVal = sources[sorted[0]];
+      var html = '<table><thead><tr><th>Source Page</th><th>Total</th><th>Demos</th><th>Rentals</th></tr></thead><tbody>';
+      for (var s = 0; s < sorted.length; s++) {
+        var key = sorted[s];
+        var bt = byType[key] || { demo: 0, rental: 0 };
+        var barW = Math.round(sources[key] / maxVal * 100);
+        html += '<tr><td style="position:relative;"><div class="bar-fill" style="width:' + barW + '%;"></div><span style="position:relative;">' + (sourceLabels[key] || key) + '</span></td><td>' + sources[key] + '</td><td>' + bt.demo + '</td><td>' + bt.rental + '</td></tr>';
+      }
+      html += '</tbody></table>';
+      document.getElementById("lead-sources").innerHTML = html;
+    } else {
+      document.getElementById("lead-sources").innerHTML = '<p style="color:#999;text-align:center;padding:16px;">No source data yet — tracking starts with the next form submission</p>';
+    }
+
   }).catch(function(err) {
     console.log("Lead data error:", err);
     document.getElementById("s-leads").textContent = "0";
     document.getElementById("s-leads-sub").textContent = "tracking starts now";
+    document.getElementById("lead-sources").innerHTML = '<p style="color:#999;text-align:center;padding:16px;">No data yet</p>';
   });
 }
 

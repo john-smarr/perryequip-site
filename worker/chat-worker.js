@@ -497,6 +497,9 @@ async function handleRental(request, env) {
 
     incrementLeadCount(getWeekKey("leads:rental"), env);
     incrementLeadCount(getWeekKey("leads:all"), env);
+    var src = (body.source || "/rentals/").replace(/\//g, "").replace(/[^a-zA-Z0-9-]/g, "") || "home";
+    incrementLeadCount(getWeekKey("leads:src:" + src), env);
+    incrementLeadCount(getWeekKey("leads:src:" + src + ":rental"), env);
 
     return jsonResponse({ ok: true });
   } catch (err) {
@@ -568,6 +571,9 @@ async function handleDemo(request, env) {
 
     incrementLeadCount(getWeekKey("leads:demo"), env);
     incrementLeadCount(getWeekKey("leads:all"), env);
+    var src = (body.source || "/").replace(/\//g, "").replace(/[^a-zA-Z0-9-]/g, "") || "home";
+    incrementLeadCount(getWeekKey("leads:src:" + src), env);
+    incrementLeadCount(getWeekKey("leads:src:" + src + ":demo"), env);
 
     return jsonResponse({ ok: true });
   } catch (err) {
@@ -1001,14 +1007,27 @@ export default {
       }
       var unique = weeks.filter(function(v, i, a) { return a.indexOf(v) === i; });
       var results = [];
+      var sourceNames = ["home", "landing", "landinga", "landingb", "deals", "dealsa", "dealsb", "rentals", "contact"];
+      var sourceTotals = {};
+      var sourceByType = {};
       for (var wi = 0; wi < unique.length; wi++) {
         var wKey = unique[wi];
         var demo = parseInt(await env.CHAT_KV.get("leads:demo:" + wKey) || "0");
         var rental = parseInt(await env.CHAT_KV.get("leads:rental:" + wKey) || "0");
         var all = parseInt(await env.CHAT_KV.get("leads:all:" + wKey) || "0");
         results.push({ week: wKey, demo: demo, rental: rental, total: all || (demo + rental) });
+        for (var si = 0; si < sourceNames.length; si++) {
+          var sn = sourceNames[si];
+          var sv = parseInt(await env.CHAT_KV.get("leads:src:" + sn + ":" + wKey) || "0");
+          sourceTotals[sn] = (sourceTotals[sn] || 0) + sv;
+          var sdemo = parseInt(await env.CHAT_KV.get("leads:src:" + sn + ":demo:" + wKey) || "0");
+          var srental = parseInt(await env.CHAT_KV.get("leads:src:" + sn + ":rental:" + wKey) || "0");
+          if (!sourceByType[sn]) sourceByType[sn] = { demo: 0, rental: 0 };
+          sourceByType[sn].demo += sdemo;
+          sourceByType[sn].rental += srental;
+        }
       }
-      return jsonResponse({ weeks: results });
+      return jsonResponse({ weeks: results, sources: sourceTotals, sourcesByType: sourceByType });
     }
 
     /* ── Legacy routes ── */
