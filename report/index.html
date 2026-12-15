@@ -179,8 +179,10 @@
 
 <script>
 var API_BASE = "https://raspy-cell-4751.lance-74b.workers.dev";
-var GA_PROPERTY = ""; /* Will be set after Google sign-in */
+var GA_PROPERTY = "properties/308903695";
+var GA_CLIENT_ID = "809027479640-ij39l0glioem48c3mn4k936voifdi3i1.apps.googleusercontent.com";
 var agentToken = "";
+var gaReady = false;
 
 /* ── Login ── */
 function doLogin() {
@@ -258,54 +260,186 @@ function loadGoogleAnalytics() {
       gapi.load("client:auth2", initGoogleAuth);
     };
     document.head.appendChild(s);
-  } else {
-    fetchGA4Data();
+  } else if (gaReady) {
+    fetchAllGA4();
   }
 }
 
 function initGoogleAuth() {
   gapi.client.init({
-    clientId: "",  /* Will need OAuth client ID */
-    scope: "https://www.googleapis.com/auth/analytics.readonly"
+    clientId: GA_CLIENT_ID,
+    scope: "https://www.googleapis.com/auth/analytics.readonly",
+    discoveryDocs: ["https://analyticsdata.googleapis.com/$discovery/rest?version=v1beta"]
   }).then(function() {
-    /* Check if already signed in */
     var auth = gapi.auth2.getAuthInstance();
     if (auth.isSignedIn.get()) {
-      fetchGA4Data();
+      gaReady = true;
+      fetchAllGA4();
     } else {
-      /* Show Google sign-in prompt for GA4 access */
-      showGA4Fallback();
+      showGA4SignIn();
     }
-  }).catch(function() {
-    showGA4Fallback();
+  }).catch(function(err) {
+    console.log("gapi init error:", err);
+    showGA4SignIn();
   });
 }
 
-function showGA4Fallback() {
-  /* Without OAuth, show instructions to get data from GA4 manually */
-  /* For now, show a connect button */
-  var msg = '<div style="text-align:center;padding:20px;">' +
-    '<p style="color:#666;margin-bottom:12px;">To see Google Analytics data, you\'ll need to connect your Google account.</p>' +
-    '<p style="color:#999;font-size:13px;">Go to <a href="https://analytics.google.com" target="_blank" style="color:#ea0000;">analytics.google.com</a> → Property G-DGVY5FCB2R</p>' +
-    '<p style="color:#999;font-size:13px;margin-top:8px;">We\'re working on automatic GA4 integration.</p>' +
+function showGA4SignIn() {
+  var btn = '<div style="text-align:center;padding:24px;">' +
+    '<p style="color:#666;margin-bottom:16px;">Connect your Google account to see analytics data</p>' +
+    '<button onclick="signInGoogle()" style="padding:12px 28px;background:#4285f4;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;">Sign in with Google</button>' +
     '</div>';
-
-  document.getElementById("top-pages").innerHTML = msg;
-  document.getElementById("traffic-sources").innerHTML = msg;
-  document.getElementById("device-breakdown").innerHTML = '<div style="text-align:center;padding:20px;color:#999;">See Google Analytics for device data</div>';
-
-  /* Set placeholder values */
-  document.getElementById("s-visitors").textContent = "—";
-  document.getElementById("s-visitors-sub").textContent = "Connect GA4 for data";
-  document.getElementById("s-new").textContent = "—";
-  document.getElementById("s-mobile").textContent = "—";
-  document.getElementById("s-desktop").textContent = "—";
-  document.getElementById("s-calls").textContent = "—";
+  document.getElementById("top-pages").innerHTML = btn;
+  document.getElementById("traffic-sources").innerHTML = '<div style="text-align:center;padding:20px;color:#999;">Sign in with Google above to load data</div>';
+  document.getElementById("device-breakdown").innerHTML = '<div style="text-align:center;padding:20px;color:#999;">Sign in with Google above to load data</div>';
 }
 
-function fetchGA4Data() {
-  /* This will be populated once GA4 OAuth is configured */
-  showGA4Fallback();
+function signInGoogle() {
+  gapi.auth2.getAuthInstance().signIn().then(function() {
+    gaReady = true;
+    fetchAllGA4();
+  }).catch(function(err) {
+    console.log("Sign-in error:", err);
+  });
+}
+
+function fetchAllGA4() {
+  var range = getDateRange();
+  var dateRange = { startDate: range.startFormatted, endDate: range.endFormatted };
+
+  /* Reset loading state */
+  document.getElementById("top-pages").innerHTML = '<div class="loading"><div class="spinner"></div><br>Loading...</div>';
+  document.getElementById("traffic-sources").innerHTML = '<div class="loading"><div class="spinner"></div><br>Loading...</div>';
+  document.getElementById("device-breakdown").innerHTML = '<div class="loading"><div class="spinner"></div><br>Loading...</div>';
+
+  /* 1. Total + New visitors */
+  ga4Report({
+    dateRanges: [dateRange],
+    metrics: [{ name: "totalUsers" }, { name: "newUsers" }, { name: "sessions" }]
+  }, function(data) {
+    var row = data.rows && data.rows[0];
+    if (row) {
+      var total = parseInt(row.metricValues[0].value);
+      var newU = parseInt(row.metricValues[1].value);
+      var sessions = parseInt(row.metricValues[2].value);
+      document.getElementById("s-visitors").textContent = fmt(total);
+      document.getElementById("s-visitors-sub").textContent = fmt(sessions) + " sessions";
+      document.getElementById("s-new").textContent = fmt(newU);
+      document.getElementById("s-new-sub").textContent = Math.round(newU / total * 100) + "% of total";
+    }
+  });
+
+  /* 2. Device breakdown */
+  ga4Report({
+    dateRanges: [dateRange],
+    dimensions: [{ name: "deviceCategory" }],
+    metrics: [{ name: "totalUsers" }]
+  }, function(data) {
+    var mobile = 0, desktop = 0, tablet = 0, total = 0;
+    if (data.rows) {
+      for (var i = 0; i < data.rows.length; i++) {
+        var dev = data.rows[i].dimensionValues[0].value.toLowerCase();
+        var val = parseInt(data.rows[i].metricValues[0].value);
+        total += val;
+        if (dev === "mobile") mobile = val;
+        else if (dev === "desktop") desktop = val;
+        else if (dev === "tablet") tablet = val;
+      }
+    }
+    document.getElementById("s-mobile").textContent = fmt(mobile);
+    document.getElementById("s-mobile-sub").textContent = total ? Math.round(mobile / total * 100) + "% of visitors" : "";
+    document.getElementById("s-desktop").textContent = fmt(desktop);
+    document.getElementById("s-desktop-sub").textContent = total ? Math.round(desktop / total * 100) + "% of visitors" : "";
+
+    /* Device table */
+    var html = '<table><thead><tr><th>Device</th><th>Users</th><th>%</th></tr></thead><tbody>';
+    var devices = [["Mobile", mobile], ["Desktop", desktop], ["Tablet", tablet]].sort(function(a, b) { return b[1] - a[1]; });
+    for (var d = 0; d < devices.length; d++) {
+      var pct = total ? Math.round(devices[d][1] / total * 100) : 0;
+      html += '<tr><td>' + devices[d][0] + '</td><td>' + fmt(devices[d][1]) + '</td><td>' + pct + '%</td></tr>';
+    }
+    html += '</tbody></table>';
+    document.getElementById("device-breakdown").innerHTML = html;
+  });
+
+  /* 3. Top pages */
+  ga4Report({
+    dateRanges: [dateRange],
+    dimensions: [{ name: "pagePath" }],
+    metrics: [{ name: "screenPageViews" }, { name: "totalUsers" }],
+    orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }],
+    limit: "15"
+  }, function(data) {
+    var html = '<table><thead><tr><th>Page</th><th>Views</th><th>Users</th></tr></thead><tbody>';
+    if (data.rows) {
+      var maxViews = parseInt(data.rows[0].metricValues[0].value);
+      for (var i = 0; i < data.rows.length; i++) {
+        var page = data.rows[i].dimensionValues[0].value;
+        var views = parseInt(data.rows[i].metricValues[0].value);
+        var users = parseInt(data.rows[i].metricValues[1].value);
+        var barW = Math.round(views / maxViews * 100);
+        html += '<tr><td style="position:relative;"><div class="bar-fill" style="width:' + barW + '%;"></div><span style="position:relative;">' + page + '</span></td><td>' + fmt(views) + '</td><td>' + fmt(users) + '</td></tr>';
+      }
+    }
+    html += '</tbody></table>';
+    document.getElementById("top-pages").innerHTML = html;
+  });
+
+  /* 4. Traffic sources */
+  ga4Report({
+    dateRanges: [dateRange],
+    dimensions: [{ name: "sessionSource" }],
+    metrics: [{ name: "sessions" }, { name: "totalUsers" }],
+    orderBys: [{ metric: { metricName: "sessions" }, desc: true }],
+    limit: "10"
+  }, function(data) {
+    var html = '<table><thead><tr><th>Source</th><th>Sessions</th><th>Users</th></tr></thead><tbody>';
+    if (data.rows) {
+      var maxSessions = parseInt(data.rows[0].metricValues[0].value);
+      for (var i = 0; i < data.rows.length; i++) {
+        var source = data.rows[i].dimensionValues[0].value;
+        var sessions = parseInt(data.rows[i].metricValues[0].value);
+        var users = parseInt(data.rows[i].metricValues[1].value);
+        var barW = Math.round(sessions / maxSessions * 100);
+        html += '<tr><td style="position:relative;"><div class="bar-fill" style="width:' + barW + '%;"></div><span style="position:relative;">' + source + '</span></td><td>' + fmt(sessions) + '</td><td>' + fmt(users) + '</td></tr>';
+      }
+    }
+    html += '</tbody></table>';
+    document.getElementById("traffic-sources").innerHTML = html;
+  });
+
+  /* 5. Phone click events */
+  ga4Report({
+    dateRanges: [dateRange],
+    metrics: [{ name: "eventCount" }],
+    dimensionFilter: {
+      filter: {
+        fieldName: "eventName",
+        stringFilter: { value: "contact", matchType: "EXACT" }
+      }
+    }
+  }, function(data) {
+    var count = 0;
+    if (data.rows && data.rows[0]) {
+      count = parseInt(data.rows[0].metricValues[0].value);
+    }
+    document.getElementById("s-calls").textContent = fmt(count);
+  });
+}
+
+/* GA4 Data API helper */
+function ga4Report(body, callback) {
+  body.property = GA_PROPERTY;
+  gapi.client.request({
+    path: "https://analyticsdata.googleapis.com/v1beta/" + GA_PROPERTY + ":runReport",
+    method: "POST",
+    body: body
+  }).then(function(resp) {
+    callback(resp.result);
+  }).catch(function(err) {
+    console.log("GA4 report error:", err);
+    callback({ rows: [] });
+  });
 }
 
 /* ── Lead Data from Worker KV ── */
