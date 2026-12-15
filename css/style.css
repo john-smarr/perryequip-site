@@ -578,8 +578,16 @@ textarea{min-height:120px;resize:vertical}
 
 /* ---- Chatbot ---- */
 #pbe-chat { position: fixed; bottom: 20px; right: 20px; z-index: 9999; font-family: var(--font-body); }
-.pbe-chat-launcher { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+.pbe-chat-launcher { display: flex; flex-direction: column; align-items: flex-end; cursor: pointer; }
 .pbe-chat-avatar { display: none; }
+.pbe-chat-hint {
+  background: #fff; color: #111; font-size: 13px; font-weight: 600; line-height: 1.35;
+  padding: 10px 14px; border-radius: 12px 12px 4px 12px; box-shadow: 0 3px 12px rgba(0,0,0,.15);
+  margin-bottom: 8px; max-width: 180px; text-align: right; position: relative;
+  animation: pbe-hint-in .4s ease;
+}
+.pbe-chat-hint strong { color: var(--red); }
+@keyframes pbe-hint-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .pbe-chat-bubble {
   width: 72px; height: 72px; border-radius: 50%; background: #fff; color: #fff;
   border: 3px solid var(--red); cursor: pointer; display: flex; align-items: center; justify-content: center;
@@ -595,6 +603,10 @@ textarea{min-height:120px;resize:vertical}
 }
 .pbe-chat-badge-show { display: block; animation: pbe-pulse 2s ease infinite; }
 @keyframes pbe-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.3); opacity: .7; } }
+@media (min-width: 768px) {
+  .pbe-chat-bubble { width: 88px; height: 88px; border-width: 4px; }
+  .pbe-chat-hint { font-size: 14px; padding: 12px 16px; max-width: 200px; }
+}
 .pbe-chat-box {
   display: flex; flex-direction: column; width: 370px; height: 520px;
   background: #fff; border-radius: 16px; box-shadow: 0 8px 40px rgba(0,0,0,.25);

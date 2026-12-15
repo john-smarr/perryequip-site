@@ -170,6 +170,7 @@
         '</div>' +
       '</div>' +
       '<div class="pbe-chat-launcher">' +
+        '<div class="pbe-chat-hint">Need a quote?<br><strong>Glad to help!</strong></div>' +
         '<button class="pbe-chat-bubble" aria-label="Chat with us">' +
           '<img src="/images/chat-avatar.png" alt="Chat with us">' +
         '</button>' +
