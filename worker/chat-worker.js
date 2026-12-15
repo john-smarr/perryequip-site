@@ -24,6 +24,20 @@ function checkRateLimit(ip) {
   return entry.count <= RATE_LIMIT;
 }
 
+/* ── Week key helper ── */
+function getWeekKey(prefix) {
+  var now = new Date();
+  var jan1 = new Date(now.getFullYear(), 0, 1);
+  var days = Math.floor((now - jan1) / 86400000);
+  var week = Math.ceil((days + jan1.getDay() + 1) / 7);
+  return prefix + ":" + now.getFullYear() + "-W" + (week < 10 ? "0" : "") + week;
+}
+
+async function incrementLeadCount(key, env) {
+  var val = parseInt(await env.CHAT_KV.get(key) || "0") + 1;
+  await env.CHAT_KV.put(key, String(val));
+}
+
 /* ── Helpers ── */
 function jsonResponse(data, status) {
   if (!status) status = 200;
@@ -481,6 +495,9 @@ async function handleRental(request, env) {
       })
     });
 
+    incrementLeadCount(getWeekKey("leads:rental"), env);
+    incrementLeadCount(getWeekKey("leads:all"), env);
+
     return jsonResponse({ ok: true });
   } catch (err) {
     console.log("Rental error: " + err.message);
@@ -548,6 +565,9 @@ async function handleDemo(request, env) {
         ]
       })
     });
+
+    incrementLeadCount(getWeekKey("leads:demo"), env);
+    incrementLeadCount(getWeekKey("leads:all"), env);
 
     return jsonResponse({ ok: true });
   } catch (err) {
@@ -963,6 +983,32 @@ export default {
       if (authErr4) return authErr4;
       var closeChatId = path.replace("/api/agent/close/", "");
       return handleAgentClose(closeChatId, request, env);
+    }
+
+    /* ── Leads report route ── */
+    if (path === "/api/leads/weekly" && method === "GET") {
+      var authErrL = requireAgent(request, env);
+      if (authErrL) return authErrL;
+      var weeks = [];
+      var now = new Date();
+      for (var w = 0; w < 12; w++) {
+        var d = new Date(now.getTime() - w * 7 * 86400000);
+        var jan1 = new Date(d.getFullYear(), 0, 1);
+        var days = Math.floor((d - jan1) / 86400000);
+        var wk = Math.ceil((days + jan1.getDay() + 1) / 7);
+        var key = d.getFullYear() + "-W" + (wk < 10 ? "0" : "") + wk;
+        weeks.push(key);
+      }
+      var unique = weeks.filter(function(v, i, a) { return a.indexOf(v) === i; });
+      var results = [];
+      for (var wi = 0; wi < unique.length; wi++) {
+        var wKey = unique[wi];
+        var demo = parseInt(await env.CHAT_KV.get("leads:demo:" + wKey) || "0");
+        var rental = parseInt(await env.CHAT_KV.get("leads:rental:" + wKey) || "0");
+        var all = parseInt(await env.CHAT_KV.get("leads:all:" + wKey) || "0");
+        results.push({ week: wKey, demo: demo, rental: rental, total: all || (demo + rental) });
+      }
+      return jsonResponse({ weeks: results });
     }
 
     /* ── Legacy routes ── */

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Perry Brothers — Weekly Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Barlow', Arial, sans-serif; background: #f5f5f5; color: #333; }
+
+    /* ── Login ── */
+    #login { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #111; }
+    .login-box { background: #fff; padding: 40px; border-radius: 12px; text-align: center; max-width: 400px; width: 90%; }
+    .login-box h1 { font-family: 'Barlow Condensed', sans-serif; font-size: 24px; margin-bottom: 6px; }
+    .login-box p { color: #666; font-size: 14px; margin-bottom: 24px; }
+    .login-box input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; margin-bottom: 12px; font-family: inherit; }
+    .login-box button { width: 100%; padding: 12px; background: #ea0000; color: #fff; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: 600; }
+    .login-box button:hover { background: #c00; }
+    .login-error { color: #ea0000; font-size: 14px; margin-top: 8px; display: none; }
+
+    /* ── Dashboard ── */
+    #dashboard { display: none; }
+    header { background: #111; color: #fff; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 900; }
+    .header-right { display: flex; align-items: center; gap: 12px; }
+    .header-right select { background: #222; color: #fff; border: 1px solid #444; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-family: inherit; cursor: pointer; }
+    header button { background: none; border: 1px solid #555; color: #aaa; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    header button:hover { color: #fff; border-color: #fff; }
+
+    .report-body { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+
+    /* ── Stat Cards ── */
+    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 24px; }
+    .stat-card {
+      background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,.06);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .stat-label { font-size: 11px; font-weight: 700; color: #999; text-transform: uppercase; letter-spacing: .05em; }
+    .stat-value { font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 900; color: #111; line-height: 1; }
+    .stat-sub { font-size: 12px; color: #888; }
+    .stat-card.highlight { background: #111; }
+    .stat-card.highlight .stat-label { color: #ea0000; }
+    .stat-card.highlight .stat-value { color: #fff; }
+    .stat-card.highlight .stat-sub { color: #666; }
+
+    /* ── Tables ── */
+    .report-section { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,.06); margin-bottom: 20px; }
+    .report-section h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 900; margin-bottom: 14px; color: #111; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-size: 11px; font-weight: 700; color: #999; text-transform: uppercase; letter-spacing: .05em; padding: 8px 12px; border-bottom: 2px solid #f0f0f0; }
+    td { padding: 10px 12px; font-size: 14px; border-bottom: 1px solid #f5f5f5; }
+    tr:last-child td { border-bottom: none; }
+    .bar-cell { position: relative; }
+    .bar-fill { position: absolute; left: 0; top: 4px; bottom: 4px; background: rgba(234,0,0,.08); border-radius: 4px; }
+
+    /* ── Lead Trend ── */
+    .lead-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+    .lead-card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.06); text-align: center; }
+    .lead-card .stat-value { font-size: 32px; }
+
+    /* ── Loading ── */
+    .loading { text-align: center; padding: 40px; color: #999; font-size: 14px; }
+    .spinner { display: inline-block; width: 24px; height: 24px; border: 3px solid #eee; border-top-color: #ea0000; border-radius: 50%; animation: spin .6s linear infinite; margin-bottom: 8px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Responsive ── */
+    @media (min-width: 768px) {
+      .stat-grid { grid-template-columns: repeat(4, 1fr); }
+      .report-body { padding: 32px 24px; }
+      header h1 { font-size: 26px; }
+      .stat-value { font-size: 42px; }
+    }
+    @media (min-width: 1024px) {
+      .stat-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Login -->
+<div id="login">
+  <div class="login-box">
+    <h1>Weekly Report</h1>
+    <p>Perry Brothers Equipment</p>
+    <input type="password" id="token-input" placeholder="Dashboard password">
+    <button onclick="doLogin()">View Report</button>
+    <p class="login-error" id="login-error">Invalid password</p>
+  </div>
+</div>
+
+<!-- Dashboard -->
+<div id="dashboard">
+  <header>
+    <h1>Weekly Report</h1>
+    <div class="header-right">
+      <select id="period-select" onchange="changePeriod()">
+        <option value="7">Last 7 days</option>
+        <option value="14">Last 14 days</option>
+        <option value="30" selected>Last 30 days</option>
+        <option value="90">Last 90 days</option>
+      </select>
+      <button onclick="doLogout()">Sign Out</button>
+    </div>
+  </header>
+
+  <div class="report-body">
+    <!-- Stat Cards -->
+    <div class="stat-grid" id="stat-grid">
+      <div class="stat-card highlight">
+        <span class="stat-label">Total Visitors</span>
+        <span class="stat-value" id="s-visitors">—</span>
+        <span class="stat-sub" id="s-visitors-sub"></span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">New Visitors</span>
+        <span class="stat-value" id="s-new">—</span>
+        <span class="stat-sub" id="s-new-sub"></span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Mobile</span>
+        <span class="stat-value" id="s-mobile">—</span>
+        <span class="stat-sub" id="s-mobile-sub"></span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Desktop</span>
+        <span class="stat-value" id="s-desktop">—</span>
+        <span class="stat-sub" id="s-desktop-sub"></span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Phone Clicks</span>
+        <span class="stat-value" id="s-calls">—</span>
+        <span class="stat-sub">tel: link taps</span>
+      </div>
+      <div class="stat-card highlight">
+        <span class="stat-label">Total Leads</span>
+        <span class="stat-value" id="s-leads">—</span>
+        <span class="stat-sub" id="s-leads-sub"></span>
+      </div>
+    </div>
+
+    <!-- Leads Breakdown -->
+    <div class="lead-grid" id="lead-grid">
+      <div class="lead-card">
+        <span class="stat-label">Demo Requests</span>
+        <span class="stat-value" id="s-demo">—</span>
+      </div>
+      <div class="lead-card">
+        <span class="stat-label">Rental Requests</span>
+        <span class="stat-value" id="s-rental">—</span>
+      </div>
+      <div class="lead-card">
+        <span class="stat-label">Contact Form</span>
+        <span class="stat-value" id="s-contact">—</span>
+      </div>
+    </div>
+
+    <!-- Top Pages -->
+    <div class="report-section">
+      <h2>Top Pages</h2>
+      <div id="top-pages"><div class="loading"><div class="spinner"></div><br>Loading...</div></div>
+    </div>
+
+    <!-- Traffic Sources -->
+    <div class="report-section">
+      <h2>Traffic Sources</h2>
+      <div id="traffic-sources"><div class="loading"><div class="spinner"></div><br>Loading...</div></div>
+    </div>
+
+    <!-- Device Breakdown -->
+    <div class="report-section">
+      <h2>Devices</h2>
+      <div id="device-breakdown"><div class="loading"><div class="spinner"></div><br>Loading...</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+var API_BASE = "https://raspy-cell-4751.lance-74b.workers.dev";
+var GA_PROPERTY = ""; /* Will be set after Google sign-in */
+var agentToken = "";
+
+/* ── Login ── */
+function doLogin() {
+  var token = document.getElementById("token-input").value.trim();
+  if (!token) return;
+  agentToken = token;
+
+  fetch(API_BASE + "/api/agent/auth", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ token: token })
+  }).then(function(r) { return r.json(); }).then(function(data) {
+    if (data.ok) {
+      localStorage.setItem("pbe_report_token", token);
+      showDashboard();
+    } else {
+      document.getElementById("login-error").style.display = "block";
+    }
+  }).catch(function() {
+    document.getElementById("login-error").style.display = "block";
+  });
+}
+
+function doLogout() {
+  localStorage.removeItem("pbe_report_token");
+  location.reload();
+}
+
+function showDashboard() {
+  document.getElementById("login").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+  loadGoogleAnalytics();
+  loadLeads();
+}
+
+/* ── Auto-login ── */
+(function() {
+  var saved = localStorage.getItem("pbe_report_token");
+  if (saved) {
+    agentToken = saved;
+    showDashboard();
+  }
+  document.getElementById("token-input").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") doLogin();
+  });
+})();
+
+/* ── Period ── */
+function changePeriod() {
+  loadGoogleAnalytics();
+}
+
+function getDays() {
+  return parseInt(document.getElementById("period-select").value) || 30;
+}
+
+function getDateRange() {
+  var days = getDays();
+  var end = new Date();
+  var start = new Date(end.getTime() - days * 86400000);
+  return {
+    start: start.toISOString().slice(0, 10).replace(/-/g, ""),
+    end: end.toISOString().slice(0, 10).replace(/-/g, ""),
+    startFormatted: start.toISOString().slice(0, 10),
+    endFormatted: end.toISOString().slice(0, 10)
+  };
+}
+
+/* ── Google Analytics via gapi ── */
+function loadGoogleAnalytics() {
+  if (typeof gapi === "undefined") {
+    var s = document.createElement("script");
+    s.src = "https://apis.google.com/js/api.js";
+    s.onload = function() {
+      gapi.load("client:auth2", initGoogleAuth);
+    };
+    document.head.appendChild(s);
+  } else {
+    fetchGA4Data();
+  }
+}
+
+function initGoogleAuth() {
+  gapi.client.init({
+    clientId: "",  /* Will need OAuth client ID */
+    scope: "https://www.googleapis.com/auth/analytics.readonly"
+  }).then(function() {
+    /* Check if already signed in */
+    var auth = gapi.auth2.getAuthInstance();
+    if (auth.isSignedIn.get()) {
+      fetchGA4Data();
+    } else {
+      /* Show Google sign-in prompt for GA4 access */
+      showGA4Fallback();
+    }
+  }).catch(function() {
+    showGA4Fallback();
+  });
+}
+
+function showGA4Fallback() {
+  /* Without OAuth, show instructions to get data from GA4 manually */
+  /* For now, show a connect button */
+  var msg = '<div style="text-align:center;padding:20px;">' +
+    '<p style="color:#666;margin-bottom:12px;">To see Google Analytics data, you\'ll need to connect your Google account.</p>' +
+    '<p style="color:#999;font-size:13px;">Go to <a href="https://analytics.google.com" target="_blank" style="color:#ea0000;">analytics.google.com</a> → Property G-DGVY5FCB2R</p>' +
+    '<p style="color:#999;font-size:13px;margin-top:8px;">We\'re working on automatic GA4 integration.</p>' +
+    '</div>';
+
+  document.getElementById("top-pages").innerHTML = msg;
+  document.getElementById("traffic-sources").innerHTML = msg;
+  document.getElementById("device-breakdown").innerHTML = '<div style="text-align:center;padding:20px;color:#999;">See Google Analytics for device data</div>';
+
+  /* Set placeholder values */
+  document.getElementById("s-visitors").textContent = "—";
+  document.getElementById("s-visitors-sub").textContent = "Connect GA4 for data";
+  document.getElementById("s-new").textContent = "—";
+  document.getElementById("s-mobile").textContent = "—";
+  document.getElementById("s-desktop").textContent = "—";
+  document.getElementById("s-calls").textContent = "—";
+}
+
+function fetchGA4Data() {
+  /* This will be populated once GA4 OAuth is configured */
+  showGA4Fallback();
+}
+
+/* ── Lead Data from Worker KV ── */
+function loadLeads() {
+  fetch(API_BASE + "/api/leads/weekly", {
+    headers: { "Authorization": "Bearer " + agentToken }
+  }).then(function(r) { return r.json(); }).then(function(data) {
+    if (!data.weeks) return;
+
+    var totalDemo = 0, totalRental = 0, totalAll = 0;
+    for (var i = 0; i < data.weeks.length; i++) {
+      totalDemo += data.weeks[i].demo;
+      totalRental += data.weeks[i].rental;
+      totalAll += data.weeks[i].total;
+    }
+
+    document.getElementById("s-leads").textContent = totalAll;
+    document.getElementById("s-leads-sub").textContent = "last " + data.weeks.length + " weeks";
+    document.getElementById("s-demo").textContent = totalDemo;
+    document.getElementById("s-rental").textContent = totalRental;
+    document.getElementById("s-contact").textContent = Math.max(0, totalAll - totalDemo - totalRental);
+
+  }).catch(function(err) {
+    console.log("Lead data error:", err);
+    document.getElementById("s-leads").textContent = "0";
+    document.getElementById("s-leads-sub").textContent = "tracking starts now";
+  });
+}
+
+/* ── Number formatting ── */
+function fmt(n) {
+  if (n >= 1000) return (n / 1000).toFixed(1) + "k";
+  return String(n);
+}
+</script>
+</body>
+</html>
