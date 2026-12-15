@@ -1020,6 +1020,6 @@ export default {
       return handleLeadForm(request, env);
     }
 
-    return new Response("Method not allowed", { status: 405 });
+    return new Response("Method not allowed", { status: 405, headers: CORS_HEADERS });
   }
 };
