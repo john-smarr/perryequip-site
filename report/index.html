@@ -466,13 +466,23 @@ function ga4Report(body, callback) {
     body: JSON.stringify(body)
   }).then(function(r) {
     if (r.status === 401 || r.status === 403) {
-      gaReady = false;
-      showGA4SignIn();
-      return { rows: [] };
+      return r.json().then(function(errData) {
+        var msg = (errData.error && errData.error.message) || "Access denied (403)";
+        if (msg.indexOf("not been used") !== -1 || msg.indexOf("disabled") !== -1) {
+          showGA4Error('The Google Analytics Data API is not enabled. <a href="https://console.cloud.google.com/apis/library/analyticsdata.googleapis.com" target="_blank" style="color:#4285f4;">Enable it here</a>, then refresh.');
+        } else {
+          showGA4Error(msg);
+        }
+        return { rows: [] };
+      });
     }
     return r.json();
   }).then(function(data) {
-    callback(data);
+    if (data && data.rows) {
+      callback(data);
+    } else {
+      callback({ rows: [] });
+    }
   }).catch(function(err) {
     console.log("GA4 report error:", err);
     callback({ rows: [] });
