@@ -232,7 +232,9 @@ function showDashboard() {
 
 /* ── Period ── */
 function changePeriod() {
-  loadGoogleAnalytics();
+  if (gaReady) {
+    fetchAllGA4();
+  }
 }
 
 function getDays() {
@@ -251,37 +253,50 @@ function getDateRange() {
   };
 }
 
-/* ── Google Analytics via gapi ── */
+/* ── Google Analytics via GIS + gapi.client ── */
+var tokenClient = null;
+var gaAccessToken = "";
+
 function loadGoogleAnalytics() {
-  if (typeof gapi === "undefined") {
-    var s = document.createElement("script");
-    s.src = "https://apis.google.com/js/api.js";
-    s.onload = function() {
-      gapi.load("client:auth2", initGoogleAuth);
+  if (typeof google === "undefined" || !google.accounts) {
+    /* Load GIS library */
+    var gis = document.createElement("script");
+    gis.src = "https://accounts.google.com/gsi/client";
+    gis.onload = function() {
+      /* Load gapi for API calls */
+      var g = document.createElement("script");
+      g.src = "https://apis.google.com/js/api.js";
+      g.onload = function() {
+        gapi.load("client", function() {
+          gapi.client.init({}).then(function() {
+            initGIS();
+          });
+        });
+      };
+      document.head.appendChild(g);
     };
-    document.head.appendChild(s);
+    document.head.appendChild(gis);
   } else if (gaReady) {
     fetchAllGA4();
+  } else {
+    showGA4SignIn();
   }
 }
 
-function initGoogleAuth() {
-  gapi.client.init({
-    clientId: GA_CLIENT_ID,
+function initGIS() {
+  tokenClient = google.accounts.oauth2.initTokenClient({
+    client_id: GA_CLIENT_ID,
     scope: "https://www.googleapis.com/auth/analytics.readonly",
-    discoveryDocs: ["https://analyticsdata.googleapis.com/$discovery/rest?version=v1beta"]
-  }).then(function() {
-    var auth = gapi.auth2.getAuthInstance();
-    if (auth.isSignedIn.get()) {
-      gaReady = true;
-      fetchAllGA4();
-    } else {
-      showGA4SignIn();
+    callback: function(tokenResponse) {
+      if (tokenResponse && tokenResponse.access_token) {
+        gaAccessToken = tokenResponse.access_token;
+        gapi.client.setToken({ access_token: gaAccessToken });
+        gaReady = true;
+        fetchAllGA4();
+      }
     }
-  }).catch(function(err) {
-    console.log("gapi init error:", err);
-    showGA4SignIn();
   });
+  showGA4SignIn();
 }
 
 function showGA4SignIn() {
@@ -295,12 +310,9 @@ function showGA4SignIn() {
 }
 
 function signInGoogle() {
-  gapi.auth2.getAuthInstance().signIn().then(function() {
-    gaReady = true;
-    fetchAllGA4();
-  }).catch(function(err) {
-    console.log("Sign-in error:", err);
-  });
+  if (tokenClient) {
+    tokenClient.requestAccessToken();
+  }
 }
 
 function fetchAllGA4() {
@@ -429,13 +441,22 @@ function fetchAllGA4() {
 
 /* GA4 Data API helper */
 function ga4Report(body, callback) {
-  body.property = GA_PROPERTY;
-  gapi.client.request({
-    path: "https://analyticsdata.googleapis.com/v1beta/" + GA_PROPERTY + ":runReport",
+  fetch("https://analyticsdata.googleapis.com/v1beta/" + GA_PROPERTY + ":runReport", {
     method: "POST",
-    body: body
-  }).then(function(resp) {
-    callback(resp.result);
+    headers: {
+      "Authorization": "Bearer " + gaAccessToken,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(body)
+  }).then(function(r) {
+    if (r.status === 401 || r.status === 403) {
+      gaReady = false;
+      showGA4SignIn();
+      return { rows: [] };
+    }
+    return r.json();
+  }).then(function(data) {
+    callback(data);
   }).catch(function(err) {
     console.log("GA4 report error:", err);
     callback({ rows: [] });
