@@ -304,9 +304,9 @@ async function handleChatStart(request, env) {
     await writeChat(chat, env);
     await updateActiveChats(chat, env);
 
-    /* Fire-and-forget notifications */
+    /* Send notifications — await Slack so it completes before worker exits */
     sendNotification(message, chat.visitorPage, env);
-    slackNotifyChat(chat, message, env);
+    await slackNotifyChat(chat, message, env);
 
     return jsonResponse({ chatId: chat.id, status: "waiting" });
   } catch (err) {
