@@ -172,6 +172,42 @@ async function callClaude(messages, pageContext, env) {
   return null;
 }
 
+/* ── Slack helpers ── */
+async function postToSlack(text, threadTs, env) {
+  if (!env.SLACK_BOT_TOKEN || !env.SLACK_CHANNEL_ID) return null;
+  var body = {
+    channel: env.SLACK_CHANNEL_ID,
+    text: text
+  };
+  if (threadTs) body.thread_ts = threadTs;
+  var resp = await fetch("https://slack.com/api/chat.postMessage", {
+    method: "POST",
+    headers: {
+      "Authorization": "Bearer " + env.SLACK_BOT_TOKEN,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(body)
+  });
+  var data = await resp.json();
+  return data.ok ? data.ts : null;
+}
+
+async function slackNotifyChat(chat, message, env) {
+  if (!env.SLACK_BOT_TOKEN) return;
+  var page = chat.visitorPage || "unknown page";
+  var text = ":speech_balloon: *New chat from " + page + "*\n>" + message + "\n\n_Reply in this thread to respond to the visitor. Chat ID: `" + chat.id + "`_";
+  var ts = await postToSlack(text, null, env);
+  if (ts) {
+    chat.slackThreadTs = ts;
+    await writeChat(chat, env);
+  }
+}
+
+async function slackFollowUp(chat, message, env) {
+  if (!env.SLACK_BOT_TOKEN || !chat.slackThreadTs) return;
+  await postToSlack(":bust_in_silhouette: *Visitor:* " + message, chat.slackThreadTs, env);
+}
+
 /* ── Send email notification ── */
 async function sendNotification(message, page, env) {
   if (!env.SENDGRID_API_KEY) return;
@@ -268,8 +304,9 @@ async function handleChatStart(request, env) {
     await writeChat(chat, env);
     await updateActiveChats(chat, env);
 
-    /* Fire-and-forget email notification */
+    /* Fire-and-forget notifications */
     sendNotification(message, chat.visitorPage, env);
+    slackNotifyChat(chat, message, env);
 
     return jsonResponse({ chatId: chat.id, status: "waiting" });
   } catch (err) {
@@ -372,6 +409,9 @@ async function handleChatMessage(request, env) {
     var now = Date.now();
     chat.messages.push({ role: "visitor", content: message, ts: now });
     chat.lastVisitorMessageAt = now;
+
+    /* Forward to Slack thread */
+    slackFollowUp(chat, message, env);
 
     var newMessages = [];
 
@@ -916,6 +956,66 @@ async function handleLeadForm(request, env) {
 }
 
 /* ═══════════════════════════════════════════════════════════
+   SLACK EVENT HANDLER
+   ═══════════════════════════════════════════════════════════ */
+
+async function handleSlackEvent(request, env) {
+  var body = await request.json();
+
+  /* Slack URL verification challenge */
+  if (body.type === "url_verification") {
+    return new Response(body.challenge, { headers: { "Content-Type": "text/plain" } });
+  }
+
+  /* Ignore bot messages, retries, and non-message events */
+  if (body.event && body.event.type === "message" && !body.event.bot_id && !body.event.subtype && body.event.thread_ts) {
+    var threadTs = body.event.thread_ts;
+    var replyText = body.event.text || "";
+    var slackUser = body.event.user || "Agent";
+
+    /* Find the chat with this Slack thread */
+    var activeChats = await readActiveChats(env);
+    for (var i = 0; i < activeChats.length; i++) {
+      var chat = await readChat(activeChats[i].id, env);
+      if (chat && chat.slackThreadTs === threadTs) {
+        var now = Date.now();
+
+        /* Get Slack user's display name */
+        var agentName = "Agent";
+        if (env.SLACK_BOT_TOKEN) {
+          try {
+            var userResp = await fetch("https://slack.com/api/users.info?user=" + slackUser, {
+              headers: { "Authorization": "Bearer " + env.SLACK_BOT_TOKEN }
+            });
+            var userData = await userResp.json();
+            if (userData.ok && userData.user) {
+              agentName = userData.user.real_name || userData.user.name || "Agent";
+            }
+          } catch (e) {}
+        }
+
+        /* Switch to agent mode if needed */
+        if (chat.status === "ai" || chat.status === "waiting") {
+          if (chat.status === "ai") {
+            chat.messages.push({ role: "system", content: "A team member has joined the chat!", ts: now });
+          }
+          chat.status = "agent";
+          await updateActiveChats(chat, env);
+        }
+
+        chat.agentName = agentName;
+        chat.lastAgentMessageAt = now;
+        chat.messages.push({ role: "agent", content: replyText, ts: now + 1 });
+        await writeChat(chat, env);
+        break;
+      }
+    }
+  }
+
+  return new Response("ok", { status: 200 });
+}
+
+/* ═══════════════════════════════════════════════════════════
    ROUTER
    ═══════════════════════════════════════════════════════════ */
 
@@ -1028,6 +1128,11 @@ export default {
         }
       }
       return jsonResponse({ weeks: results, sources: sourceTotals, sourcesByType: sourceByType });
+    }
+
+    /* ── Slack events ── */
+    if (path === "/api/slack/events" && method === "POST") {
+      return handleSlackEvent(request, env);
     }
 
     /* ── Legacy routes ── */
