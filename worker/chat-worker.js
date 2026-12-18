@@ -970,6 +970,7 @@ async function handleLeadForm(request, env) {
 
 async function handleSlackEvent(request, env) {
   var body = await request.json();
+  console.log("Slack event received: type=" + body.type + (body.event ? " event.type=" + body.event.type : ""));
 
   /* Slack URL verification challenge */
   if (body.type === "url_verification") {
@@ -977,6 +978,9 @@ async function handleSlackEvent(request, env) {
   }
 
   /* Ignore bot messages, retries, and non-message events */
+  if (body.event && body.event.type === "message") {
+    console.log("Slack message: bot_id=" + (body.event.bot_id || "none") + " subtype=" + (body.event.subtype || "none") + " thread_ts=" + (body.event.thread_ts || "none") + " text=" + (body.event.text || "").slice(0, 50));
+  }
   if (body.event && body.event.type === "message" && !body.event.bot_id && !body.event.subtype && body.event.thread_ts) {
     var threadTs = body.event.thread_ts;
     var replyText = body.event.text || "";
@@ -984,9 +988,13 @@ async function handleSlackEvent(request, env) {
 
     /* Find the chat with this Slack thread */
     var activeChats = await readActiveChats(env);
+    console.log("Slack: searching " + activeChats.length + " chats for thread " + threadTs);
+    var found = false;
     for (var i = 0; i < activeChats.length; i++) {
       var chat = await readChat(activeChats[i].id, env);
       if (chat && chat.slackThreadTs === threadTs) {
+        found = true;
+        console.log("Slack: matched chat " + chat.id);
         var now = Date.now();
 
         /* Get Slack user's display name */
@@ -1016,9 +1024,11 @@ async function handleSlackEvent(request, env) {
         chat.lastAgentMessageAt = now;
         chat.messages.push({ role: "agent", content: replyText, ts: now + 1 });
         await writeChat(chat, env);
+        console.log("Slack: reply saved to chat " + chat.id);
         break;
       }
     }
+    if (!found) console.log("Slack: no matching chat found for thread " + threadTs);
   }
 
   return new Response("ok", { status: 200 });
