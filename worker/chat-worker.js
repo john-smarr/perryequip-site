@@ -174,22 +174,31 @@ async function callClaude(messages, pageContext, env) {
 
 /* ── Slack helpers ── */
 async function postToSlack(text, threadTs, env) {
-  if (!env.SLACK_BOT_TOKEN || !env.SLACK_CHANNEL_ID) return null;
+  if (!env.SLACK_BOT_TOKEN || !env.SLACK_CHANNEL_ID) {
+    console.log("Slack: missing token or channel ID. Token exists: " + !!env.SLACK_BOT_TOKEN + ", Channel exists: " + !!env.SLACK_CHANNEL_ID);
+    return null;
+  }
   var body = {
     channel: env.SLACK_CHANNEL_ID,
     text: text
   };
   if (threadTs) body.thread_ts = threadTs;
-  var resp = await fetch("https://slack.com/api/chat.postMessage", {
-    method: "POST",
-    headers: {
-      "Authorization": "Bearer " + env.SLACK_BOT_TOKEN,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(body)
-  });
-  var data = await resp.json();
-  return data.ok ? data.ts : null;
+  try {
+    var resp = await fetch("https://slack.com/api/chat.postMessage", {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer " + env.SLACK_BOT_TOKEN,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(body)
+    });
+    var data = await resp.json();
+    console.log("Slack response: ok=" + data.ok + (data.error ? " error=" + data.error : ""));
+    return data.ok ? data.ts : null;
+  } catch (err) {
+    console.log("Slack fetch error: " + err.message);
+    return null;
+  }
 }
 
 async function slackNotifyChat(chat, message, env) {
