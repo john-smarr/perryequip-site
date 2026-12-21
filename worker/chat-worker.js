@@ -61,14 +61,25 @@ function generateChatId() {
   return "ch_" + Date.now() + "_" + rand;
 }
 
+/* ── Chat storage via Durable Objects ── */
+function getChatDO(chatId, env) {
+  var id = env.CHAT_DO.idFromName(chatId);
+  return env.CHAT_DO.get(id);
+}
+
 async function readChat(chatId, env) {
-  var raw = await env.CHAT_KV.get("chat:" + chatId);
-  if (!raw) return null;
-  return JSON.parse(raw);
+  var stub = getChatDO(chatId, env);
+  var resp = await stub.fetch(new Request("https://do/read"));
+  var data = await resp.json();
+  return data;
 }
 
 async function writeChat(chat, env) {
-  await env.CHAT_KV.put("chat:" + chat.id, JSON.stringify(chat), { expirationTtl: 2592000 });
+  var stub = getChatDO(chat.id, env);
+  await stub.fetch(new Request("https://do/write", {
+    method: "POST",
+    body: JSON.stringify(chat)
+  }));
 }
 
 async function readActiveChats(env) {
@@ -1031,6 +1042,42 @@ async function handleSlackEvent(request, env) {
   }
 
   return new Response("ok", { status: 200 });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   DURABLE OBJECT — ChatRoom
+   ═══════════════════════════════════════════════════════════ */
+
+export class ChatRoom {
+  constructor(state, env) {
+    this.state = state;
+    this.env = env;
+  }
+
+  async fetch(request) {
+    var url = new URL(request.url);
+
+    if (url.pathname === "/read") {
+      var chat = await this.state.storage.get("chat");
+      return new Response(JSON.stringify(chat || null), {
+        headers: { "Content-Type": "application/json" }
+      });
+    }
+
+    if (url.pathname === "/write") {
+      var chat = await request.json();
+      await this.state.storage.put("chat", chat);
+      /* Auto-delete after 30 days */
+      await this.state.storage.setAlarm(Date.now() + 2592000000);
+      return new Response("ok");
+    }
+
+    return new Response("not found", { status: 404 });
+  }
+
+  async alarm() {
+    await this.state.storage.deleteAll();
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════
