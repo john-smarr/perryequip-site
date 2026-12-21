@@ -62,13 +62,6 @@ function generateChatId() {
 }
 
 async function readChat(chatId, env) {
-  var raw = await env.CHAT_KV.get("chat:" + chatId, { cacheTtl: 60 });
-  if (!raw) return null;
-  return JSON.parse(raw);
-}
-
-/* Uncached read for polling — bypasses edge cache */
-async function readChatFresh(chatId, env) {
   var raw = await env.CHAT_KV.get("chat:" + chatId);
   if (!raw) return null;
   return JSON.parse(raw);
@@ -334,7 +327,7 @@ async function handleChatStart(request, env) {
 /* GET /api/chat/poll/{chatId}?since={ts} — Visitor polls for new messages */
 async function handleChatPoll(chatId, since, env) {
   try {
-    var chat = await readChatFresh(chatId, env);
+    var chat = await readChat(chatId, env);
     if (!chat) return jsonResponse({ error: "Chat not found" }, 404);
 
     /* Filter messages newer than 'since' */
