@@ -349,7 +349,7 @@
         showTyping(); /* show typing dots while waiting for agent */
         startPolling();
         /* Start client-side timeout — if no agent responds in 60s, trigger AI */
-        agentTimer = setTimeout(triggerAITakeover, 60000);
+        agentTimer = setTimeout(triggerAITakeover, 90000);
         input.focus();
       })
       .catch(function () {
